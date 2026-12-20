@@ -1,3 +1,6 @@
+Here is the updated, complete `index.html`. I've stripped out the extra kicker and description text from the glass modal so it only shows the **category's name**, followed by **When** (Date + Time dropdown), **Where**, and **Overview**, with the button updated to **"Count me in!"** (still wired to open a text to Ann at `+13098385353`).
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,7 +20,6 @@
       --pink-soft: rgba(201, 74, 109, 0.10);
       --pink-border: rgba(201, 74, 109, 0.24);
       --white: #FFFFFF;
-      --glass: rgba(255, 255, 255, 0.80);
       --shadow-soft: 0 10px 30px rgba(176, 59, 92, 0.08);
       --shadow-hover: 0 14px 36px rgba(176, 59, 92, 0.14);
     }
@@ -37,7 +39,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Softer, more translucent abstract painterly gradient */
+    /* Translucent abstract painterly gradient */
     body {
       background-color: #f6f1f2;
       background-image:
@@ -161,10 +163,10 @@
     .pill-row {
       display: flex;
       flex-wrap: nowrap;
-      gap: 12px;
+      gap: 14px;
       overflow-x: auto;
-      padding: 6px 2px 14px;
-      margin-bottom: 34px;
+      padding: 8px 2px 18px;
+      margin-bottom: 38px;
       scrollbar-width: none;
     }
 
@@ -174,21 +176,21 @@
 
     .category-pill {
       flex: 1 0 0;
-      min-width: 175px;
+      min-width: 195px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
-      gap: 3px;
+      gap: 6px;
       background: var(--white);
       color: var(--pink);
       border: 1px solid var(--pink-border);
       border-radius: 999px;
-      padding: 13px 20px;
+      padding: 18px 24px;
       text-align: left;
       cursor: pointer;
       box-shadow: var(--shadow-soft);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
     }
 
     .category-pill:hover {
@@ -197,30 +199,28 @@
       box-shadow: var(--shadow-hover);
     }
 
+    .category-pill.dimmed {
+      opacity: 0.34;
+    }
+
     .pill-title {
-      font-size: 0.94rem;
+      font-size: 1rem;
       font-weight: 500;
       color: var(--pink);
       white-space: nowrap;
     }
 
     .pill-meta {
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       font-weight: 400;
+      line-height: 1.25;
       color: var(--pink-dark);
       opacity: 0.85;
-      white-space: nowrap;
     }
 
-    /* Upcoming Events */
+    /* Upcoming Events — no background box, vertical calendar stack */
     .events-section {
-      background: var(--glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--pink-border);
-      border-radius: 26px;
-      padding: 28px 30px;
-      box-shadow: var(--shadow-soft);
+      padding: 4px 0 0;
     }
 
     .section-header {
@@ -229,7 +229,7 @@
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 18px;
-      padding-bottom: 12px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--pink-border);
     }
 
@@ -248,19 +248,30 @@
     }
 
     .events-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .event-card {
-      background: var(--white);
-      border: 1px solid var(--pink-border);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       border-radius: 18px;
-      padding: 18px 20px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .event-main {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
     }
 
     .event-date {
@@ -273,7 +284,7 @@
     }
 
     .event-title {
-      font-size: 1.04rem;
+      font-size: 1.08rem;
       font-weight: 500;
       color: var(--pink);
     }
@@ -289,7 +300,6 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 6px;
     }
 
     .event-tag {
@@ -298,24 +308,22 @@
       color: var(--pink);
       background: var(--pink-soft);
       border-radius: 999px;
-      padding: 4px 10px;
+      padding: 5px 11px;
     }
 
     .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 28px 16px;
+      padding: 24px 4px;
       font-size: 0.95rem;
       color: var(--pink-dark);
     }
 
-    /* Modal */
+    /* Frosted Glass Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(65, 24, 40, 0.28);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(65, 24, 40, 0.18);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -329,12 +337,16 @@
 
     .modal-card {
       width: 100%;
-      max-width: 480px;
-      background: var(--white);
-      border: 1px solid var(--pink-border);
+      max-width: 460px;
+      background: rgba(255, 255, 255, 0.38);
+      backdrop-filter: blur(26px) saturate(145%);
+      -webkit-backdrop-filter: blur(26px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
       border-radius: 26px;
       padding: 28px 28px 26px;
-      box-shadow: 0 24px 60px rgba(84, 24, 48, 0.20);
+      box-shadow:
+        0 24px 60px rgba(84, 24, 48, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.88);
       position: relative;
       animation: popIn 0.18s ease-out;
     }
@@ -357,8 +369,8 @@
       width: 34px;
       height: 34px;
       border-radius: 999px;
-      border: 1px solid var(--pink-border);
-      background: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.45);
       color: var(--pink);
       font-size: 1.2rem;
       font-weight: 300;
@@ -370,41 +382,36 @@
     }
 
     .modal-close:hover {
-      background: var(--pink-soft);
-    }
-
-    .modal-kicker {
-      font-size: 0.74rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--pink-dark);
-      opacity: 0.85;
-      margin-bottom: 4px;
+      background: rgba(255, 255, 255, 0.75);
     }
 
     .modal-title {
-      font-size: 1.55rem;
+      font-size: 1.65rem;
       font-weight: 400;
       letter-spacing: -0.015em;
       color: var(--pink);
-      margin-bottom: 6px;
-      padding-right: 36px;
-    }
-
-    .modal-desc {
-      font-size: 0.92rem;
-      font-weight: 400;
-      line-height: 1.48;
-      color: var(--pink-dark);
-      opacity: 0.92;
       margin-bottom: 18px;
+      padding-right: 36px;
     }
 
     .form-stack {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
+    }
+
+    .field-group-label {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--pink);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     .field {
@@ -420,27 +427,30 @@
     }
 
     .field input,
+    .field select,
     .field textarea {
       font-family: inherit;
       font-size: 0.92rem;
       font-weight: 400;
       color: var(--pink-dark);
-      background: #fffafb;
-      border: 1px solid var(--pink-border);
+      background: rgba(255, 255, 255, 0.50);
+      border: 1px solid rgba(255, 255, 255, 0.82);
       border-radius: 14px;
       padding: 10px 13px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
     .field input:focus,
+    .field select:focus,
     .field textarea:focus {
       outline: none;
+      background: rgba(255, 255, 255, 0.78);
       border-color: var(--pink);
       box-shadow: 0 0 0 3px var(--pink-soft);
     }
 
     .field textarea {
-      min-height: 86px;
+      min-height: 92px;
       resize: vertical;
     }
 
@@ -469,12 +479,12 @@
         padding: 32px 16px 56px;
       }
 
-      .events-section {
-        padding: 22px 18px;
+      .category-pill {
+        min-width: 210px;
       }
 
-      .category-pill {
-        min-width: 185px;
+      .field-row {
+        grid-template-columns: 1fr;
       }
     }
   </style>
@@ -487,7 +497,7 @@
         <button class="surprise-btn" id="surpriseBtn" type="button">Surprise me</button>
       </div>
 
-      <div class="filter-bar" aria-label="Filter upcoming events">
+      <div class="filter-bar" aria-label="Filter hangouts and upcoming events">
         <div class="filter-group">
           <span class="filter-label">Category</span>
           <select class="filter-select" id="filterCategory" aria-label="Filter by category">
@@ -533,23 +543,44 @@
     </section>
   </main>
 
-  <!-- Modal -->
+  <!-- Glass Modal -->
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-card">
       <button class="modal-close" id="modalClose" type="button" aria-label="Close modal">&times;</button>
-      <div class="modal-kicker">Let's Hang Out</div>
       <h2 class="modal-title" id="modalTitle">Category</h2>
-      <p class="modal-desc" id="modalDesc"></p>
 
       <form class="form-stack" id="hangoutForm">
-        <div class="field">
-          <label for="inputName">Name</label>
-          <input id="inputName" name="name" type="text" placeholder="Your name" required />
-        </div>
+        <div>
+          <span class="field-group-label">When</span>
+          <div class="field-row">
+            <div class="field">
+              <input id="inputDate" name="date" type="date" aria-label="Date" required />
+            </div>
 
-        <div class="field">
-          <label for="inputWhen">When</label>
-          <input id="inputWhen" name="when" type="text" placeholder="Day or time that works" required />
+            <div class="field">
+              <select id="inputTime" name="time" aria-label="Time" required>
+                <option value="" disabled selected>Time</option>
+                <option value="6:00 a.m.">6:00 a.m.</option>
+                <option value="7:00 a.m.">7:00 a.m.</option>
+                <option value="8:00 a.m.">8:00 a.m.</option>
+                <option value="9:00 a.m.">9:00 a.m.</option>
+                <option value="10:00 a.m.">10:00 a.m.</option>
+                <option value="11:00 a.m.">11:00 a.m.</option>
+                <option value="12:00 p.m.">12:00 p.m.</option>
+                <option value="1:00 p.m.">1:00 p.m.</option>
+                <option value="2:00 p.m.">2:00 p.m.</option>
+                <option value="3:00 p.m.">3:00 p.m.</option>
+                <option value="4:00 p.m.">4:00 p.m.</option>
+                <option value="5:00 p.m.">5:00 p.m.</option>
+                <option value="6:00 p.m.">6:00 p.m.</option>
+                <option value="6:30 p.m.">6:30 p.m.</option>
+                <option value="7:00 p.m.">7:00 p.m.</option>
+                <option value="8:00 p.m.">8:00 p.m.</option>
+                <option value="9:00 p.m.">9:00 p.m.</option>
+                <option value="Flexible">Flexible</option>
+              </select>
+            </div>
+          </div>
         </div>
 
         <div class="field">
@@ -562,7 +593,7 @@
           <textarea id="inputOverview" name="overview"></textarea>
         </div>
 
-        <button class="submit-btn" type="submit">Let's Go</button>
+        <button class="submit-btn" type="submit">Count me in!</button>
       </form>
     </div>
   </div>
@@ -573,28 +604,33 @@
     const CATEGORIES = [
       {
         name: "Everyday Hangs",
-        meta: "Weekdays & Weekends · Free–$$$",
-        description: "Let's grab coffee, go for a walk, have a meal, and more."
+        subtitle: "Coffee, Walks, and More",
+        prices: ["Free", "$", "$$", "$$$"],
+        availability: ["Weekday", "Weekend"]
       },
       {
         name: "Side Quests",
-        meta: "Weekends · Free",
-        description: "Let's go run errands together."
+        subtitle: "Errands & Little Missions",
+        prices: ["Free"],
+        availability: ["Weekend"]
       },
       {
         name: "Get Outside",
-        meta: "Up to 10 hrs",
-        description: "Anything outdoors, from trails to surfing, including Madison Park Run Club at 7:00 a.m. on Thursday or St. Mark's Cathedral. Pitch your own ideas."
+        subtitle: "All Outdoor Activities",
+        prices: ["Free", "$", "$$"],
+        availability: ["Weekday", "Weekend"]
       },
       {
         name: "Out and About",
-        meta: "Up to 5 hrs",
-        description: "Planned events and rotating Seattle happenings."
+        subtitle: "Rotating Seattle Happenings & Planned Events",
+        prices: ["Free", "$", "$$", "$$$"],
+        availability: ["Weekday", "Weekend"]
       },
       {
         name: "Longer Adventures",
-        meta: "Multi-day",
-        description: "Multi-day retreats and weekend getaways."
+        subtitle: "Multi-Day Retreats and Getaways",
+        prices: ["$$", "$$$"],
+        availability: ["Weekend"]
       }
     ];
 
@@ -636,20 +672,28 @@
     const modalBackdrop = document.getElementById("modalBackdrop");
     const modalClose = document.getElementById("modalClose");
     const modalTitle = document.getElementById("modalTitle");
-    const modalDesc = document.getElementById("modalDesc");
     const hangoutForm = document.getElementById("hangoutForm");
 
     let activeCategory = CATEGORIES[0];
 
     function renderPills() {
+      const catVal = filterCategory.value;
+      const priceVal = filterPrice.value;
+      const availVal = filterAvailability.value;
+
       pillRow.innerHTML = "";
       CATEGORIES.forEach((cat) => {
+        const matchCat = catVal === "all" || cat.name === catVal;
+        const matchPrice = priceVal === "all" || cat.prices.includes(priceVal);
+        const matchAvail = availVal === "all" || cat.availability.includes(availVal);
+        const isMatch = matchCat && matchPrice && matchAvail;
+
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "category-pill";
+        btn.className = `category-pill${isMatch ? "" : " dimmed"}`;
         btn.innerHTML = `
           <span class="pill-title">${cat.name}</span>
-          <span class="pill-meta">${cat.meta}</span>
+          <span class="pill-meta">${cat.subtitle}</span>
         `;
         btn.addEventListener("click", () => openModal(cat));
         pillRow.appendChild(btn);
@@ -679,9 +723,11 @@
         .map(
           (ev) => `
           <article class="event-card">
-            <div class="event-date">${ev.date}</div>
-            <div class="event-title">${ev.title}</div>
-            <div class="event-host">Hosted by ${ev.host}</div>
+            <div class="event-main">
+              <div class="event-date">${ev.date}</div>
+              <div class="event-title">${ev.title}</div>
+              <div class="event-host">Hosted by ${ev.host}</div>
+            </div>
             <div class="event-tags">
               <span class="event-tag">${ev.category}</span>
               <span class="event-tag">${ev.price}</span>
@@ -693,13 +739,17 @@
         .join("");
     }
 
+    function applyFilters() {
+      renderPills();
+      renderEvents();
+    }
+
     function openModal(cat) {
       activeCategory = cat;
       modalTitle.textContent = cat.name;
-      modalDesc.textContent = cat.description;
       hangoutForm.reset();
       modalBackdrop.classList.add("open");
-      document.getElementById("inputName").focus();
+      document.getElementById("inputDate").focus();
     }
 
     function closeModal() {
@@ -724,15 +774,14 @@
 
     hangoutForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = document.getElementById("inputName").value.trim();
-      const when = document.getElementById("inputWhen").value.trim();
+      const date = document.getElementById("inputDate").value;
+      const time = document.getElementById("inputTime").value;
       const where = document.getElementById("inputWhere").value.trim();
       const overview = document.getElementById("inputOverview").value.trim();
 
       const bodyLines = [
-        `Let's hang out — ${activeCategory.name}`,
-        `Name: ${name}`,
-        `When: ${when}`,
+        activeCategory.name,
+        `When: ${date} at ${time}`,
         `Where: ${where}`,
         overview ? `Overview: ${overview}` : "Overview: "
       ];
@@ -742,12 +791,13 @@
       closeModal();
     });
 
-    filterCategory.addEventListener("change", renderEvents);
-    filterPrice.addEventListener("change", renderEvents);
-    filterAvailability.addEventListener("change", renderEvents);
+    filterCategory.addEventListener("change", applyFilters);
+    filterPrice.addEventListener("change", applyFilters);
+    filterAvailability.addEventListener("change", applyFilters);
 
-    renderPills();
-    renderEvents();
+    applyFilters();
   </script>
 </body>
 </html>
+
+```
