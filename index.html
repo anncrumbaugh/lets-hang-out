@@ -7,21 +7,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Inter:wght@300;400;500&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --paper: #faf8f5;
-      --surface: #ffffff;
-      --ink: #181a20;
-      --muted: #5f6574;
-      --line: rgba(24, 26, 32, 0.12);
-      --whatsapp: #1e6b4b;
-      --whatsapp-hover: #155238;
-      --danger: #b83b3b;
-      --radius: 26px;
-      --pill: 999px;
+      --pink: #C94A6D;
+      --pink-dark: #B03B5C;
+      --pink-soft: rgba(201, 74, 109, 0.10);
+      --pink-border: rgba(201, 74, 109, 0.24);
+      --white: #FFFFFF;
+      --glass: rgba(255, 255, 255, 0.80);
+      --shadow-soft: 0 10px 30px rgba(176, 59, 92, 0.08);
+      --shadow-hover: 0 14px 36px rgba(176, 59, 92, 0.14);
     }
 
     * {
@@ -30,946 +28,726 @@
       padding: 0;
     }
 
+    html,
     body {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-      background-color: var(--paper);
-      color: var(--ink);
-      line-height: 1.5;
-      min-height: 100vh;
+      min-height: 100%;
+      font-family: "DM Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
+      color: var(--pink);
       -webkit-font-smoothing: antialiased;
+    }
+
+    /* Softer, more translucent abstract painterly gradient */
+    body {
+      background-color: #f6f1f2;
       background-image:
-        radial-gradient(ellipse at 8% 8%, rgba(214, 224, 255, 0.55), transparent 45%),
-        radial-gradient(ellipse at 92% 14%, rgba(255, 214, 222, 0.5), transparent 44%),
-        radial-gradient(ellipse at 82% 90%, rgba(212, 238, 223, 0.5), transparent 48%),
-        radial-gradient(ellipse at 16% 88%, rgba(255, 236, 194, 0.52), transparent 46%),
-        repeating-linear-gradient(
-          0deg,
-          rgba(24, 26, 32, 0.015) 0px,
-          rgba(24, 26, 32, 0.015) 1px,
-          transparent 1px,
-          transparent 4px
-        ),
-        repeating-linear-gradient(
-          90deg,
-          rgba(24, 26, 32, 0.015) 0px,
-          rgba(24, 26, 32, 0.015) 1px,
-          transparent 1px,
-          transparent 4px
-        );
+        radial-gradient(ellipse 55% 75% at 6% 35%, rgba(235, 118, 92, 0.34) 0%, transparent 66%),
+        radial-gradient(ellipse 42% 85% at 24% 48%, rgba(244, 190, 62, 0.36) 0%, transparent 64%),
+        radial-gradient(ellipse 48% 65% at 54% 18%, rgba(229, 238, 178, 0.46) 0%, transparent 68%),
+        radial-gradient(ellipse 55% 75% at 62% 72%, rgba(222, 206, 224, 0.42) 0%, transparent 70%),
+        radial-gradient(ellipse 42% 90% at 92% 45%, rgba(168, 186, 206, 0.44) 0%, transparent 66%),
+        radial-gradient(ellipse 45% 55% at 22% 95%, rgba(238, 178, 86, 0.30) 0%, transparent 64%),
+        linear-gradient(115deg, rgba(231, 152, 135, 0.28) 0%, rgba(240, 194, 89, 0.24) 24%, rgba(229, 232, 196, 0.30) 48%, rgba(215, 200, 214, 0.28) 72%, rgba(181, 195, 211, 0.30) 100%);
+      background-attachment: fixed;
     }
 
-    .hidden {
-      display: none !important;
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 24px 72px;
     }
 
-    /* Password Gate */
-    .gate-wrap {
-      min-height: 100vh;
+    /* Header */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 22px;
+      margin-bottom: 30px;
+    }
+
+    .hero-top {
+      width: 100%;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 24px;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .gate-card {
-      width: 100%;
-      max-width: 380px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 34px 28px;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(24, 26, 32, 0.08);
-      backdrop-filter: blur(10px);
-    }
-
-    .gate-card h1 {
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 8px;
-    }
-
-    .gate-card p {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 20px;
-    }
-
-    .gate-card input {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.96rem;
-      margin-bottom: 12px;
-    }
-
-    .gate-btn {
-      width: 100%;
-      padding: 12px 16px;
-      border: none;
-      border-radius: var(--pill);
-      background: var(--ink);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .gate-error {
-      margin-top: 12px;
-      color: var(--danger);
-      font-size: 0.86rem;
-      font-weight: 600;
-      min-height: 20px;
-    }
-
-    /* Main Layout */
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 44px 20px 84px;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 34px;
-    }
-
-    .banner-title {
-      font-size: clamp(2.5rem, 6vw, 4rem);
-      font-weight: 800;
-      letter-spacing: -0.035em;
-      line-height: 1.05;
-      color: var(--ink);
-      margin-bottom: 18px;
+    .hero-title {
+      font-size: clamp(2.6rem, 6vw, 4.4rem);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      line-height: 1;
+      color: var(--pink);
     }
 
     .surprise-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--ink);
-      color: #ffffff;
-      border: none;
-      padding: 12px 24px;
-      border-radius: var(--pill);
       font-family: inherit;
       font-size: 0.92rem;
-      font-weight: 700;
+      font-weight: 500;
+      color: var(--white);
+      background: var(--pink);
+      border: 1px solid var(--pink);
+      border-radius: 999px;
+      padding: 11px 22px;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(24, 26, 32, 0.14);
-      transition: transform 0.18s ease, background 0.18s ease;
+      transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: var(--shadow-soft);
     }
 
     .surprise-btn:hover {
-      background: #2f3545;
-      transform: translateY(-2px);
+      background: var(--pink-dark);
+      border-color: var(--pink-dark);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-hover);
     }
 
-    /* Section Headings */
-    .section-head {
+    /* Sleek text-only dropdown filters */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      padding-top: 2px;
+    }
+
+    .filter-group {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-label {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--pink-dark);
+      opacity: 0.85;
+    }
+
+    .filter-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: transparent;
+      border: none;
+      border-bottom: 1px solid var(--pink-border);
+      padding: 4px 22px 4px 2px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--pink);
+      cursor: pointer;
+      transition: border-color 0.16s ease, color 0.16s ease;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23C94A6D' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 2px center;
+    }
+
+    .filter-select:hover,
+    .filter-select:focus {
+      outline: none;
+      border-bottom-color: var(--pink);
+      color: var(--pink-dark);
+    }
+
+    .filter-select option {
+      color: #2d1b22;
+      background: #ffffff;
+    }
+
+    /* Single-row floating white pill bar */
+    .pill-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 6px 2px 14px;
+      margin-bottom: 34px;
+      scrollbar-width: none;
+    }
+
+    .pill-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .category-pill {
+      flex: 1 0 0;
+      min-width: 175px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 3px;
+      background: var(--white);
+      color: var(--pink);
+      border: 1px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 13px 20px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .category-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--pink);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .pill-title {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--pink);
+      white-space: nowrap;
+    }
+
+    .pill-meta {
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--pink-dark);
+      opacity: 0.85;
+      white-space: nowrap;
+    }
+
+    /* Upcoming Events */
+    .events-section {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--pink-border);
+      border-radius: 26px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-header {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
-      margin-top: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--pink-border);
     }
 
     .section-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .section-sub {
-      font-size: 0.86rem;
-      color: var(--muted);
+      font-size: 1.25rem;
       font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--pink);
     }
 
-    /* Upcoming Events Grid */
-    .upcoming-grid {
+    .section-count {
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--pink-dark);
+      opacity: 0.85;
+    }
+
+    .events-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
-      margin-bottom: 42px;
-    }
-
-    .upcoming-card {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(24, 26, 32, 0.12);
-      border-radius: var(--radius);
-      padding: 24px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 12px 28px rgba(24, 26, 32, 0.06);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .upcoming-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 36px rgba(24, 26, 32, 0.1);
-    }
-
-    .upcoming-month {
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .upcoming-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin-bottom: 8px;
-    }
-
-    .upcoming-meta {
-      font-size: 0.88rem;
-      color: #2f3442;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .upcoming-note {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    /* Filters Bar (Date/Day & Cost only) */
-    .filters-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 16px 18px;
-      margin-bottom: 24px;
-      align-items: end;
-      backdrop-filter: blur(8px);
-    }
-
-    .filter-group label {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .filter-group select {
-      width: 100%;
-      padding: 10px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: #ffffff;
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .reset-btn {
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .reset-btn:hover {
-      background: #efeae2;
-    }
-
-    /* 5 Distinct Watercolor Cards */
-    .event-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 20px;
     }
 
     .event-card {
-      position: relative;
-      border-radius: var(--radius);
-      border: 1px solid rgba(24, 26, 32, 0.1);
-      padding: 26px 24px 24px;
-      min-height: 295px;
+      background: var(--white);
+      border: 1px solid var(--pink-border);
+      border-radius: 18px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-      overflow: hidden;
-      box-shadow: 0 14px 34px rgba(24, 26, 32, 0.07);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      gap: 6px;
     }
 
-    .event-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 22px 46px rgba(24, 26, 32, 0.13);
-    }
-
-    .card-butter {
-      background:
-        radial-gradient(circle at 18% 18%, #ffe58f 0%, transparent 58%),
-        radial-gradient(circle at 86% 84%, #ffd1a9 0%, transparent 56%),
-        #fff9e8;
-    }
-
-    .card-cobalt {
-      background:
-        radial-gradient(circle at 82% 20%, #9cb8ff 0%, transparent 58%),
-        radial-gradient(circle at 18% 85%, #d6e2ff 0%, transparent 58%),
-        #eef3ff;
-    }
-
-    .card-rose {
-      background:
-        radial-gradient(circle at 20% 80%, #ffbfd0 0%, transparent 58%),
-        radial-gradient(circle at 84% 20%, #ffe0d6 0%, transparent 56%),
-        #fff1f4;
-    }
-
-    .card-matcha {
-      background:
-        radial-gradient(circle at 80% 82%, #9ad9b8 0%, transparent 58%),
-        radial-gradient(circle at 18% 20%, #d8f2e4 0%, transparent 58%),
-        #effaf3;
-    }
-
-    .card-lilac {
-      background:
-        radial-gradient(circle at 24% 22%, #cbbcf8 0%, transparent 58%),
-        radial-gradient(circle at 84% 82%, #f0d7ff 0%, transparent 56%),
-        #f6f1ff;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .card-tag {
-      font-size: 0.72rem;
-      font-weight: 800;
+    .event-date {
+      font-size: 0.76rem;
+      font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 5px 11px;
-      border-radius: var(--pill);
-      background: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(24, 26, 32, 0.08);
+      letter-spacing: 0.05em;
+      color: var(--pink-dark);
+      opacity: 0.85;
     }
 
-    .card-title {
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-      margin-bottom: 10px;
+    .event-title {
+      font-size: 1.04rem;
+      font-weight: 500;
+      color: var(--pink);
     }
 
-    .pills {
+    .event-host {
+      font-size: 0.86rem;
+      font-weight: 400;
+      color: var(--pink-dark);
+      opacity: 0.9;
+    }
+
+    .event-tags {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 14px;
+      margin-top: 6px;
     }
 
-    .pill {
-      font-size: 0.74rem;
-      font-weight: 700;
+    .event-tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--pink);
+      background: var(--pink-soft);
+      border-radius: 999px;
       padding: 4px 10px;
-      border-radius: var(--pill);
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(24, 26, 32, 0.08);
-    }
-
-    .card-notes {
-      font-size: 0.92rem;
-      color: #2f3442;
-      margin-bottom: 20px;
-    }
-
-    .count-btn {
-      align-self: flex-start;
-      background: var(--ink);
-      color: #ffffff;
-      border: none;
-      border-radius: var(--pill);
-      padding: 10px 20px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .count-btn:hover {
-      background: #2f3545;
     }
 
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 44px 20px;
-      background: rgba(255, 255, 255, 0.8);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      color: var(--muted);
-      font-weight: 600;
+      padding: 28px 16px;
+      font-size: 0.95rem;
+      color: var(--pink-dark);
     }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(24, 26, 32, 0.42);
-      backdrop-filter: blur(5px);
-      display: flex;
+      background: rgba(65, 24, 40, 0.28);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
       z-index: 100;
     }
 
-    .modal {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      max-width: 460px;
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
       width: 100%;
-      padding: 28px;
-      box-shadow: 0 24px 60px rgba(24, 26, 32, 0.22);
-      max-height: 92vh;
-      overflow-y: auto;
+      max-width: 480px;
+      background: var(--white);
+      border: 1px solid var(--pink-border);
+      border-radius: 26px;
+      padding: 28px 28px 26px;
+      box-shadow: 0 24px 60px rgba(84, 24, 48, 0.20);
+      position: relative;
+      animation: popIn 0.18s ease-out;
     }
 
-    .modal h2 {
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      margin-bottom: 8px;
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
-    .overview-box {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--pink-border);
+      background: var(--white);
+      color: var(--pink);
+      font-size: 1.2rem;
+      font-weight: 300;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .overview-label {
-      font-size: 0.7rem;
-      font-weight: 800;
+    .modal-close:hover {
+      background: var(--pink-soft);
+    }
+
+    .modal-kicker {
+      font-size: 0.74rem;
+      font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--muted);
+      color: var(--pink-dark);
+      opacity: 0.85;
       margin-bottom: 4px;
     }
 
-    .overview-text {
-      font-size: 0.9rem;
-      color: var(--ink);
+    .modal-title {
+      font-size: 1.55rem;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      color: var(--pink);
+      margin-bottom: 6px;
+      padding-right: 36px;
+    }
+
+    .modal-desc {
+      font-size: 0.92rem;
+      font-weight: 400;
+      line-height: 1.48;
+      color: var(--pink-dark);
+      opacity: 0.92;
+      margin-bottom: 18px;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
     .field {
-      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
     }
 
     .field label {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--muted);
-      margin-bottom: 6px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--pink);
     }
 
-    .field input {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      color: var(--ink);
+    .field input,
+    .field textarea {
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--pink-dark);
+      background: #fffafb;
+      border: 1px solid var(--pink-border);
+      border-radius: 14px;
+      padding: 10px 13px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 18px;
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px var(--pink-soft);
     }
 
-    .action-btn {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: var(--pill);
-      border: none;
-      font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 700;
-      cursor: pointer;
+    .field textarea {
+      min-height: 86px;
+      resize: vertical;
     }
 
-    .action-primary {
-      background: var(--whatsapp);
-      color: #ffffff;
-    }
-
-    .action-primary:hover {
-      background: var(--whatsapp-hover);
-    }
-
-    .action-close {
-      background: transparent;
-      color: var(--muted);
-    }
-
-    .status-msg {
-      text-align: center;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--whatsapp);
-      min-height: 20px;
+    .submit-btn {
       margin-top: 6px;
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--white);
+      background: var(--pink);
+      border: none;
+      border-radius: 999px;
+      padding: 13px 20px;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--pink-dark);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 720px) {
+      .page-shell {
+        padding: 32px 16px 56px;
+      }
+
+      .events-section {
+        padding: 22px 18px;
+      }
+
+      .category-pill {
+        min-width: 185px;
+      }
     }
   </style>
 </head>
 <body>
-  <!-- Password Gate -->
-  <section class="gate-wrap" id="passwordGate" aria-label="Password check">
-    <div class="gate-card">
-      <h1>Let's hang out</h1>
-      <p>Enter the password to unlock the menu.</p>
-      <form id="passwordForm" onsubmit="return checkPassword(event)">
-        <input
-          id="passwordInput"
-          type="password"
-          placeholder="Password"
-          autocomplete="off"
-          required
-        />
-        <button class="gate-btn" type="submit">Enter</button>
-      </form>
-      <div class="gate-error" id="gateError" role="alert"></div>
-    </div>
-  </section>
+  <main class="page-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <h1 class="hero-title">Let's hang out</h1>
+        <button class="surprise-btn" id="surpriseBtn" type="button">Surprise me</button>
+      </div>
 
-  <!-- Main Site -->
-  <div class="container hidden" id="siteContent">
-    <header>
-      <h1 class="banner-title">Let's hang out</h1>
-      <button class="surprise-btn" id="surpriseBtn" type="button">Surprise me</button>
+      <div class="filter-bar" aria-label="Filter upcoming events">
+        <div class="filter-group">
+          <span class="filter-label">Category</span>
+          <select class="filter-select" id="filterCategory" aria-label="Filter by category">
+            <option value="all">All</option>
+            <option value="Everyday Hangs">Everyday Hangs</option>
+            <option value="Side Quests">Side Quests</option>
+            <option value="Get Outside">Get Outside</option>
+            <option value="Out and About">Out and About</option>
+            <option value="Longer Adventures">Longer Adventures</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Price</span>
+          <select class="filter-select" id="filterPrice" aria-label="Filter by price">
+            <option value="all">Any</option>
+            <option value="Free">Free</option>
+            <option value="$">$</option>
+            <option value="$$">$$</option>
+            <option value="$$$">$$$</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Availability</span>
+          <select class="filter-select" id="filterAvailability" aria-label="Filter by availability">
+            <option value="all">Anytime</option>
+            <option value="Weekday">Weekday</option>
+            <option value="Weekend">Weekend</option>
+          </select>
+        </div>
+      </div>
     </header>
 
-    <!-- Confirmed / Upcoming Events -->
-    <div class="section-head">
-      <h2 class="section-title">Upcoming</h2>
-      <span class="section-sub">On the calendar</span>
-    </div>
-    <section class="upcoming-grid" id="upcomingGrid"></section>
+    <section class="pill-row" id="pillRow" aria-label="Hangout categories"></section>
 
-    <!-- Pitch an Idea Categories -->
-    <div class="section-head">
-      <h2 class="section-title">Pitch an idea</h2>
-      <span class="section-sub">Pick a vibe</span>
-    </div>
-
-    <div class="filters-bar">
-      <div class="filter-group">
-        <label for="dateFilter">Date / Day</label>
-        <select id="dateFilter">
-          <option value="all">Anytime</option>
-          <option value="weekday">Weekdays</option>
-          <option value="weekend">Weekends</option>
-          <option value="flexible">Flexible</option>
-        </select>
+    <section class="events-section" aria-labelledby="eventsHeading">
+      <div class="section-header">
+        <h2 class="section-title" id="eventsHeading">Upcoming Events</h2>
+        <span class="section-count" id="eventsCount">3 events</span>
       </div>
+      <div class="events-list" id="eventsList"></div>
+    </section>
+  </main>
 
-      <div class="filter-group">
-        <label for="costFilter">Cost</label>
-        <select id="costFilter">
-          <option value="all">Any cost</option>
-          <option value="free">Free / Donation</option>
-          <option value="low">$ (Under $30)</option>
-          <option value="mid">$$ ($30–$100)</option>
-          <option value="high">$$$ ($100+)</option>
-        </select>
-      </div>
+  <!-- Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close modal">&times;</button>
+      <div class="modal-kicker">Let's Hang Out</div>
+      <h2 class="modal-title" id="modalTitle">Category</h2>
+      <p class="modal-desc" id="modalDesc"></p>
 
-      <button class="reset-btn" id="resetBtn" type="button">Reset</button>
-    </div>
-
-    <main class="event-grid" id="eventGrid"></main>
-  </div>
-
-  <!-- Count Me In Modal -->
-  <div class="modal-backdrop hidden" id="rsvpModal">
-    <div class="modal">
-      <h2 id="modalTitle">Count me in</h2>
-
-      <div class="overview-box">
-        <div class="overview-label">Overview</div>
-        <div class="overview-text" id="modalOverview"></div>
-      </div>
-
-      <form id="rsvpForm">
+      <form class="form-stack" id="hangoutForm">
         <div class="field">
-          <label for="friendName">Name</label>
-          <input id="friendName" type="text" placeholder="Your name" required />
+          <label for="inputName">Name</label>
+          <input id="inputName" name="name" type="text" placeholder="Your name" required />
         </div>
 
-        <div id="pitchFields">
-          <div class="field">
-            <label for="whenDate">When (Date)</label>
-            <input id="whenDate" type="date" />
-          </div>
-
-          <div class="field">
-            <label for="whereTime">Where (Time)</label>
-            <input id="whereTime" type="time" />
-          </div>
+        <div class="field">
+          <label for="inputWhen">When</label>
+          <input id="inputWhen" name="when" type="text" placeholder="Day or time that works" required />
         </div>
 
-        <div class="modal-actions">
-          <button class="action-btn action-primary" id="submitBtn" type="submit">Count me in</button>
-          <button class="action-btn action-close" id="closeModalBtn" type="button">Cancel</button>
+        <div class="field">
+          <label for="inputWhere">Where</label>
+          <input id="inputWhere" name="where" type="text" placeholder="Neighborhood, spot, or TBD" required />
         </div>
-        <div class="status-msg" id="statusMsg"></div>
+
+        <div class="field">
+          <label for="inputOverview">Overview</label>
+          <textarea id="inputOverview" name="overview"></textarea>
+        </div>
+
+        <button class="submit-btn" type="submit">Let's Go</button>
       </form>
     </div>
   </div>
 
   <script>
-    const SITE_PASSWORD = "password";
-    const GROUP_CHAT_URL = "https://chat.whatsapp.com/Gn2b9QTI5KyLh25PtYJ7Rb";
-
-    const CONTACTS = {
-      ann: { name: "Ann Crumbaugh", whatsapp: "13098385353" },
-      mitch: { name: "Mitch", whatsapp: "14252311604" },
-      avi: { name: "Avi", whatsapp: "16304870039" }
-    };
-
-    function checkPassword(e) {
-      if (e) e.preventDefault();
-      const input = document.getElementById("passwordInput");
-      const error = document.getElementById("gateError");
-      const gate = document.getElementById("passwordGate");
-      const content = document.getElementById("siteContent");
-
-      const entered = (input.value || "").trim().toLowerCase();
-      if (entered === SITE_PASSWORD) {
-        error.textContent = "";
-        gate.classList.add("hidden");
-        content.classList.remove("hidden");
-      } else {
-        error.textContent = "Incorrect password. You can't enter the site.";
-        input.value = "";
-        input.focus();
-      }
-      return false;
-    }
-
-    const UPCOMING_EVENTS = [
-      {
-        id: "bread-making",
-        month: "January 2027",
-        title: "Bread Making Workshop",
-        when: "Saturday, January 16, 2027",
-        organizer: CONTACTS.mitch,
-        overview: "Organized by Mitch. Let Mitch know you're coming — no payment needed right now."
-      },
-      {
-        id: "cafe-lolo",
-        month: "February 2027",
-        title: "Cafe Lolo Dinner",
-        when: "Thursday, February 18, 2027 · 7:00 PM",
-        organizer: CONTACTS.ann,
-        overview: "Dinner at Cafe Lolo, Thursday, February 18th at 7:00 PM. Click Count me in to let Ann know you're coming."
-      },
-      {
-        id: "whistler-ski",
-        month: "March 2027",
-        title: "Ski Trip to Whistler",
-        when: "March 2027",
-        organizer: CONTACTS.avi,
-        overview: "Organized by Avi. Let Avi know you're coming — no payment needed right now."
-      }
-    ];
+    const ANN_PHONE_NUMBER = "+13098385353";
 
     const CATEGORIES = [
       {
-        id: "everyday",
-        tag: "01 · Butter",
-        wash: "card-butter",
-        title: "Everyday Hangs",
-        date: "flexible",
-        dateLabel: "Anytime",
-        cost: "low",
-        costLabel: "Free–$$",
-        defaultDate: "2026-12-23",
-        defaultTime: "18:30",
-        overview: "Coffee, walks, meals, dinner, movies, catch-ups and more."
+        name: "Everyday Hangs",
+        meta: "Weekdays & Weekends · Free–$$$",
+        description: "Let's grab coffee, go for a walk, have a meal, and more."
       },
       {
-        id: "side-quests",
-        tag: "02 · Cobalt",
-        wash: "card-cobalt",
-        title: "Side Quests",
-        date: "weekday",
-        dateLabel: "Weekdays / Flexible",
-        cost: "free",
-        costLabel: "Free–$",
-        defaultDate: "2026-12-22",
-        defaultTime: "14:00",
-        overview: "Errands, giving blood, and pop-ups."
+        name: "Side Quests",
+        meta: "Weekends · Free",
+        description: "Let's go run errands together."
       },
       {
-        id: "outdoors",
-        tag: "03 · Rose",
-        wash: "card-rose",
-        title: "Get Outside",
-        durationLabel: "Up to 10 hrs",
-        date: ["weekday", "weekend"],
-        dateLabel: "Saturdays · Mon 6:30 PM · Thu 7 AM",
-        cost: "free",
-        costLabel: "Free / Donation",
-        defaultDate: "2026-12-26",
-        defaultTime: "07:00",
-        overview: "Tennis, trails, skiing, swimming, surfing, scuba diving, Madison Park Run Club (Thu 7:00 AM), St. Mark's Cathedral Yoga (Mon 6:30 PM), and anything else outside. Pitch your own ideas!"
+        name: "Get Outside",
+        meta: "Up to 10 hrs",
+        description: "Anything outdoors, from trails to surfing, including Madison Park Run Club at 7:00 a.m. on Thursday or St. Mark's Cathedral. Pitch your own ideas."
       },
       {
-        id: "events",
-        tag: "04 · Matcha",
-        wash: "card-matcha",
-        title: "Out and About and Events",
-        date: "weekend",
-        dateLabel: "Evenings & Weekends",
-        cost: "mid",
-        costLabel: "Free–$$",
-        defaultDate: "2026-12-26",
-        defaultTime: "19:00",
-        overview: "Pottery, silks, breathwork workshops, plays, markets, art walks, museums, painting events, and rotating Seattle happenings."
+        name: "Out and About",
+        meta: "Up to 5 hrs",
+        description: "Planned events and rotating Seattle happenings."
       },
       {
-        id: "longer",
-        tag: "05 · Lilac",
-        wash: "card-lilac",
-        title: "Longer Adventures",
-        date: "weekend",
-        dateLabel: "Weekends",
-        cost: "high",
-        costLabel: "$$$",
-        defaultDate: "2027-01-16",
-        defaultTime: "09:00",
-        overview: "Multi-day trips, retreats, and weekend getaways (like Orcas Island, The Tide Run Adventures, and Camp Craftaway)."
+        name: "Longer Adventures",
+        meta: "Multi-day",
+        description: "Multi-day retreats and weekend getaways."
       }
     ];
 
-    const upcomingGrid = document.getElementById("upcomingGrid");
-    const dateFilter = document.getElementById("dateFilter");
-    const costFilter = document.getElementById("costFilter");
-    const resetBtn = document.getElementById("resetBtn");
+    const UPCOMING_EVENTS = [
+      {
+        title: "Bread Making Workshop",
+        date: "January 16",
+        host: "Mitch",
+        category: "Out and About",
+        price: "$$",
+        availability: "Weekend"
+      },
+      {
+        title: "Cafe Lolo Dinner",
+        date: "February 18 · 7:00 p.m.",
+        host: "Anne Crumbaugh",
+        category: "Everyday Hangs",
+        price: "$$",
+        availability: "Weekday"
+      },
+      {
+        title: "Whistler Ski Trip",
+        date: "March",
+        host: "Avi",
+        category: "Longer Adventures",
+        price: "$$$",
+        availability: "Weekend"
+      }
+    ];
+
+    const pillRow = document.getElementById("pillRow");
+    const eventsList = document.getElementById("eventsList");
+    const eventsCount = document.getElementById("eventsCount");
+    const filterCategory = document.getElementById("filterCategory");
+    const filterPrice = document.getElementById("filterPrice");
+    const filterAvailability = document.getElementById("filterAvailability");
     const surpriseBtn = document.getElementById("surpriseBtn");
-    const eventGrid = document.getElementById("eventGrid");
 
-    const rsvpModal = document.getElementById("rsvpModal");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalClose = document.getElementById("modalClose");
     const modalTitle = document.getElementById("modalTitle");
-    const modalOverview = document.getElementById("modalOverview");
-    const rsvpForm = document.getElementById("rsvpForm");
-    const pitchFields = document.getElementById("pitchFields");
-    const friendNameInput = document.getElementById("friendName");
-    const whenDateInput = document.getElementById("whenDate");
-    const whereTimeInput = document.getElementById("whereTime");
-    const submitBtn = document.getElementById("submitBtn");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-    const statusMsg = document.getElementById("statusMsg");
+    const modalDesc = document.getElementById("modalDesc");
+    const hangoutForm = document.getElementById("hangoutForm");
 
-    let activeMode = "pitch"; // "pitch" or "upcoming"
-    let activeItem = null;
+    let activeCategory = CATEGORIES[0];
 
-    function renderUpcoming() {
-      upcomingGrid.innerHTML = "";
-      UPCOMING_EVENTS.forEach((ev) => {
-        const card = document.createElement("article");
-        card.className = "upcoming-card";
-        card.innerHTML = `
-          <div>
-            <div class="upcoming-month">${ev.month}</div>
-            <h3 class="upcoming-title">${ev.title}</h3>
-            <div class="upcoming-meta">${ev.when}</div>
-            <p class="upcoming-note">${ev.overview}</p>
-          </div>
-          <button class="count-btn" type="button">Count me in</button>
+    function renderPills() {
+      pillRow.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "category-pill";
+        btn.innerHTML = `
+          <span class="pill-title">${cat.name}</span>
+          <span class="pill-meta">${cat.meta}</span>
         `;
-        card.querySelector(".count-btn").addEventListener("click", () => openUpcomingModal(ev));
-        upcomingGrid.appendChild(card);
+        btn.addEventListener("click", () => openModal(cat));
+        pillRow.appendChild(btn);
       });
     }
 
-    function renderCategories() {
-      const dt = dateFilter.value;
-      const cs = costFilter.value;
+    function renderEvents() {
+      const catVal = filterCategory.value;
+      const priceVal = filterPrice.value;
+      const availVal = filterAvailability.value;
 
-      const filtered = CATEGORIES.filter((cat) => {
-        const matchesDate = Array.isArray(cat.date) ? cat.date.includes(dt) : cat.date === dt;
-        if (dt !== "all" && !matchesDate) return false;
-        if (cs !== "all" && cat.cost !== cs) return false;
-        return true;
+      const filtered = UPCOMING_EVENTS.filter((ev) => {
+        const matchCat = catVal === "all" || ev.category === catVal;
+        const matchPrice = priceVal === "all" || ev.price === priceVal;
+        const matchAvail = availVal === "all" || ev.availability === availVal;
+        return matchCat && matchPrice && matchAvail;
       });
 
-      eventGrid.innerHTML = "";
+      eventsCount.textContent = `${filtered.length} ${filtered.length === 1 ? "event" : "events"}`;
 
       if (filtered.length === 0) {
-        eventGrid.innerHTML = `<div class="empty-state">No matches for those filters — hit Reset to see all 5.</div>`;
+        eventsList.innerHTML = `<div class="empty-state">No upcoming events match those filters yet. Click a category above to pitch one!</div>`;
         return;
       }
 
-      filtered.forEach((cat) => {
-        const card = document.createElement("article");
-        card.className = `event-card ${cat.wash}`;
-        card.innerHTML = `
-          <div>
-            <div class="card-top">
-              <span class="card-tag">${cat.tag}</span>
+      eventsList.innerHTML = filtered
+        .map(
+          (ev) => `
+          <article class="event-card">
+            <div class="event-date">${ev.date}</div>
+            <div class="event-title">${ev.title}</div>
+            <div class="event-host">Hosted by ${ev.host}</div>
+            <div class="event-tags">
+              <span class="event-tag">${ev.category}</span>
+              <span class="event-tag">${ev.price}</span>
+              <span class="event-tag">${ev.availability}</span>
             </div>
-            <h2 class="card-title">${cat.title}</h2>
-            <div class="pills">
-              ${cat.durationLabel ? `<span class="pill">${cat.durationLabel}</span>` : ""}
-              <span class="pill">${cat.dateLabel}</span>
-              <span class="pill">${cat.costLabel}</span>
-            </div>
-            <p class="card-notes">${cat.overview}</p>
-          </div>
-          <button class="count-btn" type="button">Count me in</button>
-        `;
-        card.addEventListener("click", () => openPitchModal(cat));
-        eventGrid.appendChild(card);
-      });
+          </article>
+        `
+        )
+        .join("");
     }
 
-    function openUpcomingModal(ev) {
-      activeMode = "upcoming";
-      activeItem = ev;
-      modalTitle.textContent = ev.title;
-      modalOverview.textContent = `${ev.when}. ${ev.overview}`;
-      pitchFields.classList.add("hidden");
-      whenDateInput.required = false;
-      whereTimeInput.required = false;
-      submitBtn.textContent = `Message ${ev.organizer.name.split(" ")[0]}`;
-      statusMsg.textContent = "";
-      rsvpModal.classList.remove("hidden");
-      friendNameInput.focus();
+    function openModal(cat) {
+      activeCategory = cat;
+      modalTitle.textContent = cat.name;
+      modalDesc.textContent = cat.description;
+      hangoutForm.reset();
+      modalBackdrop.classList.add("open");
+      document.getElementById("inputName").focus();
     }
 
-    function openPitchModal(cat) {
-      activeMode = "pitch";
-      activeItem = cat;
-      modalTitle.textContent = cat.title;
-      modalOverview.textContent = cat.overview;
-      pitchFields.classList.remove("hidden");
-      whenDateInput.required = true;
-      whereTimeInput.required = true;
-      whenDateInput.value = cat.defaultDate || "";
-      whereTimeInput.value = cat.defaultTime || "";
-      submitBtn.textContent = "Count me in";
-      statusMsg.textContent = "";
-      rsvpModal.classList.remove("hidden");
-      friendNameInput.focus();
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
     }
 
     surpriseBtn.addEventListener("click", () => {
-      const pick = CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)];
-      openPitchModal(pick);
+      const randomCat = CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)];
+      openModal(randomCat);
     });
 
-    rsvpForm.addEventListener("submit", async (e) => {
+    modalClose.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modalBackdrop.classList.contains("open")) {
+        closeModal();
+      }
+    });
+
+    hangoutForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!activeItem) return;
+      const name = document.getElementById("inputName").value.trim();
+      const when = document.getElementById("inputWhen").value.trim();
+      const where = document.getElementById("inputWhere").value.trim();
+      const overview = document.getElementById("inputOverview").value.trim();
 
-      const name = friendNameInput.value.trim();
+      const bodyLines = [
+        `Let's hang out — ${activeCategory.name}`,
+        `Name: ${name}`,
+        `When: ${when}`,
+        `Where: ${where}`,
+        overview ? `Overview: ${overview}` : "Overview: "
+      ];
 
-      if (activeMode === "upcoming") {
-        const org = activeItem.organizer;
-        const message = `Hey ${org.name.split(" ")[0]}! ${name} is coming to "${activeItem.title}" (${activeItem.when}) — count me in!`;
-
-        if (org.whatsapp) {
-          const waUrl = `https://wa.me/${org.whatsapp}?text=${encodeURIComponent(message)}`;
-          window.open(waUrl, "_blank", "noopener,noreferrer");
-          statusMsg.textContent = `Opening WhatsApp to message ${org.name}!`;
-        } else {
-          try {
-            await navigator.clipboard.writeText(message);
-            statusMsg.textContent = `Copied! Paste this in the group chat to let ${org.name} know.`;
-          } catch {
-            statusMsg.textContent = `Opening group chat — let ${org.name} know you're in!`;
-          }
-          window.open(GROUP_CHAT_URL, "_blank", "noopener,noreferrer");
-        }
-        return;
-      }
-
-      const whenDate = whenDateInput.value;
-      const whereTime = whereTimeInput.value;
-
-      const message =
-        `Hey everyone! ${name} is down for "${activeItem.title}" — count me in!\n` +
-        `When: ${whenDate}\n` +
-        `Where (Time): ${whereTime}`;
-
-      try {
-        await navigator.clipboard.writeText(message);
-        statusMsg.textContent = "Copied! Paste it into the WhatsApp group chat.";
-      } catch {
-        statusMsg.textContent = "Opening WhatsApp group chat — paste your note there.";
-      }
-
-      window.open(GROUP_CHAT_URL, "_blank", "noopener,noreferrer");
+      const smsUrl = `sms:${ANN_PHONE_NUMBER}?body=${encodeURIComponent(bodyLines.join("\n"))}`;
+      window.location.href = smsUrl;
+      closeModal();
     });
 
-    [dateFilter, costFilter].forEach((el) =>
-      el.addEventListener("change", renderCategories)
-    );
+    filterCategory.addEventListener("change", renderEvents);
+    filterPrice.addEventListener("change", renderEvents);
+    filterAvailability.addEventListener("change", renderEvents);
 
-    resetBtn.addEventListener("click", () => {
-      dateFilter.value = "all";
-      costFilter.value = "all";
-      renderCategories();
-    });
-
-    closeModalBtn.addEventListener("click", () => rsvpModal.classList.add("hidden"));
-    rsvpModal.addEventListener("click", (e) => {
-      if (e.target === rsvpModal) rsvpModal.classList.add("hidden");
-    });
-
-    renderUpcoming();
-    renderCategories();
+    renderPills();
+    renderEvents();
   </script>
 </body>
 </html>
