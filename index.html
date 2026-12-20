@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Let's Hang Out — Seattle Menu</title>
+  <title>Let's Hang Out — Seattle</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -13,14 +13,13 @@
   <style>
     :root {
       --bg: #ffffff;
-      --surface: #f8f9fc;
+      --surface: #f7f8fc;
       --text: #1c2230;
       --muted: #647087;
       --border: rgba(28, 34, 48, 0.08);
       --blue: #9cb4f8;
       --blue-deep: #4e6fd8;
       --red: #ff8a65;
-      --red-deep: #e85d44;
       --yellow: #ffd966;
       --green: #7dd8a8;
       --radius-lg: 28px;
@@ -53,7 +52,7 @@
     /* Header */
     header {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 30px;
     }
 
     .eyebrow {
@@ -74,218 +73,14 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.08;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .subtitle {
       font-size: 1.05rem;
       color: var(--muted);
-      max-width: 540px;
+      max-width: 520px;
       margin: 0 auto;
-    }
-
-    /* 8 Big Category Cards Grid */
-    .category-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
-      gap: 22px;
-    }
-
-    .cat-card {
-      position: relative;
-      border: none;
-      border-radius: var(--radius-lg);
-      padding: 28px 24px 26px;
-      min-height: 290px;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
-      box-shadow: var(--shadow);
-      font-family: inherit;
-    }
-
-    .cat-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 22px 50px rgba(28, 34, 48, 0.14);
-    }
-
-    /* Aura Gradient Themes (matching reference screenshot) */
-    .aura-1 {
-      background:
-        radial-gradient(circle at 20% 25%, #ff8a65 0%, transparent 58%),
-        radial-gradient(circle at 80% 70%, #9cb4f8 0%, transparent 60%),
-        radial-gradient(circle at 55% 95%, #ffd966 0%, transparent 55%),
-        #b8c5f8;
-      color: #ffffff;
-    }
-
-    .aura-2 {
-      background:
-        radial-gradient(circle at 75% 20%, #ffd966 0%, transparent 55%),
-        radial-gradient(circle at 25% 75%, #7dd8a8 0%, transparent 60%),
-        radial-gradient(circle at 85% 85%, #9cb4f8 0%, transparent 55%),
-        #e2f3ea;
-      color: #1c2230;
-    }
-
-    .aura-3 {
-      background: #ffffff;
-      color: #4e6fd8;
-      border: 1px solid var(--border);
-    }
-    .aura-3::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 18px;
-      background: linear-gradient(90deg, #ff8a65, #ffd966, #9cb4f8);
-    }
-
-    .aura-4 {
-      background:
-        radial-gradient(circle at 30% 30%, #ff7a59 0%, transparent 56%),
-        radial-gradient(circle at 75% 25%, #ffd966 0%, transparent 52%),
-        radial-gradient(circle at 60% 80%, #9cb4f8 0%, transparent 60%),
-        #c7d2fe;
-      color: #ffffff;
-    }
-
-    .aura-5 {
-      background:
-        radial-gradient(circle at 25% 70%, #ff8a65 0%, transparent 55%),
-        radial-gradient(circle at 80% 30%, #ffd966 0%, transparent 58%),
-        radial-gradient(circle at 60% 90%, #7dd8a8 0%, transparent 55%),
-        #fff0d6;
-      color: #1c2230;
-    }
-
-    .aura-6 {
-      background: #ffffff;
-      color: #e85d44;
-      border: 1px solid var(--border);
-    }
-    .aura-6::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 18px;
-      background: linear-gradient(90deg, #9cb4f8, #7dd8a8, #ff8a65);
-    }
-
-    .aura-7 {
-      background:
-        radial-gradient(circle at 75% 65%, #ff8a65 0%, transparent 55%),
-        radial-gradient(circle at 20% 25%, #7dd8a8 0%, transparent 58%),
-        radial-gradient(circle at 50% 10%, #9cb4f8 0%, transparent 55%),
-        #b8c9f5;
-      color: #ffffff;
-    }
-
-    .aura-8 {
-      background:
-        radial-gradient(circle at 20% 80%, #ffd966 0%, transparent 55%),
-        radial-gradient(circle at 80% 20%, #9cb4f8 0%, transparent 58%),
-        radial-gradient(circle at 50% 50%, #ff8a65 0%, transparent 50%),
-        #ffe4d6;
-      color: #1c2230;
-    }
-
-    .cat-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: relative;
-      z-index: 1;
-    }
-
-    .cat-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.55);
-      backdrop-filter: blur(8px);
-      color: #1c2230;
-    }
-
-    .cat-count {
-      font-size: 0.78rem;
-      font-weight: 700;
-      opacity: 0.9;
-    }
-
-    .cat-body {
-      position: relative;
-      z-index: 1;
-      margin-top: auto;
-      padding-top: 32px;
-    }
-
-    .cat-title {
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.18;
-      margin-bottom: 8px;
-    }
-
-    .cat-desc {
-      font-size: 0.9rem;
-      opacity: 0.92;
-      line-height: 1.4;
-    }
-
-    /* Category Detail View */
-    .hidden {
-      display: none !important;
-    }
-
-    .detail-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 24px;
-    }
-
-    .back-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-pill);
-      padding: 10px 18px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
-    }
-
-    .back-btn:hover {
-      background: #eef2ff;
-      transform: translateX(-2px);
-    }
-
-    .detail-title {
-      font-size: clamp(1.7rem, 3.5vw, 2.3rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
     }
 
     /* Filters Bar */
@@ -298,6 +93,7 @@
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
       margin-bottom: 28px;
+      align-items: end;
     }
 
     .filter-group label {
@@ -323,750 +119,182 @@
       cursor: pointer;
     }
 
-    /* Activity Cards */
-    .activity-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 20px;
+    .reset-btn {
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease;
     }
 
-    .act-card {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 22px;
+    .reset-btn:hover {
+      background: #eef2ff;
+    }
+
+    /* 8 Event Cards Grid */
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .event-card {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 24px 22px 22px;
+      min-height: 300px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      box-shadow: 0 8px 26px rgba(28, 34, 48, 0.05);
-      position: relative;
+      justify-content: space-between;
       overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
     }
 
-    .act-card::after {
+    .event-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 48px rgba(28, 34, 48, 0.14);
+    }
+
+    /* Aura Gradient Themes */
+    .aura-1 {
+      background:
+        radial-gradient(circle at 20% 25%, #ff8a65 0%, transparent 58%),
+        radial-gradient(circle at 80% 70%, #9cb4f8 0%, transparent 60%),
+        radial-gradient(circle at 55% 95%, #ffd966 0%, transparent 55%),
+        #b8c5f8;
+      color: #ffffff;
+    }
+
+    .aura-2 {
+      background:
+        radial-gradient(circle at 75% 20%, #ffd966 0%, transparent 55%),
+        radial-gradient(circle at 25% 75%, #7dd8a8 0%, transparent 60%),
+        radial-gradient(circle at 85% 85%, #9cb4f8 0%, transparent 55%),
+        #e2f3ea;
+      color: #1c2230;
+    }
+
+    .aura-3 {
+      background: #ffffff;
+      color: #1c2230;
+      border: 1px solid var(--border);
+    }
+    .aura-3::after {
       content: "";
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 6px;
-      background: linear-gradient(90deg, var(--blue), var(--green), var(--yellow), var(--red));
+      height: 14px;
+      background: linear-gradient(90deg, #ff8a65, #ffd966, #9cb4f8);
     }
 
-    .act-title {
-      font-size: 1.2rem;
+    .aura-4 {
+      background:
+        radial-gradient(circle at 30% 30%, #ff7a59 0%, transparent 56%),
+        radial-gradient(circle at 75% 25%, #ffd966 0%, transparent 52%),
+        radial-gradient(circle at 60% 80%, #9cb4f8 0%, transparent 60%),
+        #c7d2fe;
+      color: #ffffff;
+    }
+
+    .aura-5 {
+      background:
+        radial-gradient(circle at 25% 70%, #ff8a65 0%, transparent 55%),
+        radial-gradient(circle at 80% 30%, #ffd966 0%, transparent 58%),
+        radial-gradient(circle at 60% 90%, #7dd8a8 0%, transparent 55%),
+        #fff0d6;
+      color: #1c2230;
+    }
+
+    .aura-6 {
+      background: #ffffff;
+      color: #1c2230;
+      border: 1px solid var(--border);
+    }
+    .aura-6::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 14px;
+      background: linear-gradient(90deg, #9cb4f8, #7dd8a8, #ff8a65);
+    }
+
+    .aura-7 {
+      background:
+        radial-gradient(circle at 75% 65%, #ff8a65 0%, transparent 55%),
+        radial-gradient(circle at 20% 25%, #7dd8a8 0%, transparent 58%),
+        radial-gradient(circle at 50% 10%, #9cb4f8 0%, transparent 55%),
+        #b8c9f5;
+      color: #ffffff;
+    }
+
+    .aura-8 {
+      background:
+        radial-gradient(circle at 20% 80%, #ffd966 0%, transparent 55%),
+        radial-gradient(circle at 80% 20%, #9cb4f8 0%, transparent 58%),
+        radial-gradient(circle at 50% 50%, #ff8a65 0%, transparent 50%),
+        #ffe4d6;
+      color: #1c2230;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .badge-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(8px);
+      color: #1c2230;
+    }
+
+    .card-title {
+      font-size: 1.42rem;
       font-weight: 800;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
+      line-height: 1.18;
+      margin-bottom: 10px;
     }
 
-    .act-pills {
+    .pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
+      margin-bottom: 12px;
     }
 
     .pill {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: var(--radius-pill);
-      background: var(--surface);
-      color: var(--text);
+      background: rgba(255, 255, 255, 0.72);
+      color: #1c2230;
     }
 
-    .pill.blue { background: #e8eeff; color: #314fb8; }
-    .pill.green { background: #e3f8ec; color: #196e43; }
-    .pill.yellow { background: #fff6d1; color: #8a6400; }
-    .pill.red { background: #ffeae4; color: #b53d27; }
-
-    .act-notes {
-      font-size: 0.92rem;
-      color: var(--muted);
-      line-height: 1.5;
+    .aura-3 .pill,
+    .aura-6 .pill {
+      background: #f2f4fa;
     }
 
-    .act-footer {
-      margin-top: auto;
-      padding-top: 8px;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .rsvp-btn {
-      background: var(--text);
-      color: #ffffff;
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 10px 18px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.18s ease, background 0.18s ease;
-    }
-
-    .rsvp-btn:hover {
-      background: var(--blue-deep);
-      transform: scale(1.03);
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 48px 20px;
-      background: var(--surface);
-      border-radius: var(--radius-md);
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(28, 34, 48, 0.45);
-      backdrop-filter: blur(4px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
-
-    .modal {
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      max-width: 440px;
-      width: 100%;
-      padding: 28px;
-      box-shadow: 0 24px 60px rgba(28, 34, 48, 0.25);
-    }
-
-    .modal h2 {
-      font-size: 1.4rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .modal p {
-      font-size: 0.94rem;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-
-    .msg-preview {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 0.9rem;
-      margin-bottom: 18px;
-      color: var(--text);
-    }
-
-    .modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .action-link {
-      display: block;
-      text-align: center;
-      text-decoration: none;
-      padding: 12px 16px;
-      border-radius: var(--radius-pill);
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      border: none;
-      font-family: inherit;
-    }
-
-    .action-primary { background: var(--blue-deep); color: #ffffff; }
-    .action-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-    .action-close { background: transparent; color: var(--muted); margin-top: 4px; }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <header>
-      <span class="eyebrow">Seattle Hangout Menu</span>
-      <h1>Let's Hang Out</h1>
-      <p class="subtitle">
-        Pick one of the eight big vibes below to browse ideas, filter by duration, date, and price, and claim a spot.
-      </p>
-    </header>
-
-    <!-- View 1: 8 Big Category Cards -->
-    <main id="homeView">
-      <div class="category-grid" id="categoryGrid"></div>
-    </main>
-
-    <!-- View 2: Selected Category Menu with Filters -->
-    <section id="detailView" class="hidden">
-      <div class="detail-header">
-        <button class="back-btn" id="backBtn" type="button">← All 8 Categories</button>
-        <h2 class="detail-title" id="detailTitle"></h2>
-      </div>
-
-      <div class="filters-bar">
-        <div class="filter-group">
-          <label for="durationFilter">Duration</label>
-          <select id="durationFilter">
-            <option value="all">Any duration</option>
-            <option value="short">Quick (1–2 hrs)</option>
-            <option value="half">Half day (2–5 hrs)</option>
-            <option value="full">Full day</option>
-            <option value="multi">Multi-day / Weekend</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label for="dateFilter">Date / Day</label>
-          <select id="dateFilter">
-            <option value="all">Anytime</option>
-            <option value="weekday">Weekdays</option>
-            <option value="weekend">Weekends</option>
-            <option value="flexible">Flexible / Pick a date</option>
-          </select>
-        </div>
-
-        <div class="filter-group">
-          <label for="priceFilter">Price Range</label>
-          <select id="priceFilter">
-            <option value="all">Any price</option>
-            <option value="free">Free / Donation</option>
-            <option value="low">$ (Under $30)</option>
-            <option value="mid">$$ ($30–$100)</option>
-            <option value="high">$$$ ($100+)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="activity-grid" id="activityGrid"></div>
-    </section>
-  </div>
-
-  <!-- Count Me In Modal -->
-  <div class="modal-backdrop hidden" id="rsvpModal">
-    <div class="modal">
-      <h2 id="modalTitle">Count Me In!</h2>
-      <p>Send a quick note to lock it in:</p>
-      <div class="msg-preview" id="msgPreview"></div>
-      <div class="modal-actions">
-        <a class="action-link action-primary" id="smsLink" href="#">Text Ann</a>
-        <a class="action-link action-secondary" id="emailLink" href="#">Email Ann</a>
-        <button class="action-link action-secondary" id="copyBtn" type="button">Copy Message</button>
-        <button class="action-link action-close" id="closeModalBtn" type="button">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // 1. Update with your real contact info before publishing
-    const ANN_CONTACT = {
-      name: "Ann",
-      phone: "2065550199",
-      email: "ann@example.com"
-    };
-
-    // 2. Exactly 8 big categories
-    const CATEGORIES = [
-      {
-        id: "movement",
-        num: "01",
-        title: "Movement & Yoga",
-        desc: "Monday cathedral yoga, run club, silks, and moving together.",
-        aura: "aura-1"
-      },
-      {
-        id: "wellness",
-        num: "02",
-        title: "Wellness & Breathwork",
-        desc: "Slow down, reset, and try a breathwork session.",
-        aura: "aura-2"
-      },
-      {
-        id: "creative",
-        num: "03",
-        title: "Creative & Making",
-        desc: "Pottery, sip & sculpt, acrylic workshops, and painting nights.",
-        aura: "aura-3"
-      },
-      {
-        id: "coffee",
-        num: "04",
-        title: "Coffee & Good Causes",
-        desc: "Coffee catch-ups, neighborhood walks, and giving blood.",
-        aura: "aura-4"
-      },
-      {
-        id: "weekend",
-        num: "05",
-        title: "This Weekend",
-        desc: "Rotating Seattle happenings: night markets, art walks, Winterfest.",
-        aura: "aura-5"
-      },
-      {
-        id: "culture",
-        num: "06",
-        title: "Culture, Plays & Nights Out",
-        desc: "Storytelling, movies, live theater, vintage photo booths, hotel hangs.",
-        aura: "aura-6"
-      },
-      {
-        id: "adventures",
-        num: "07",
-        title: "Adventures & Day Trips",
-        desc: "Hot springs, trails, lighthouses, Orcas Island, and scenic escapes.",
-        aura: "aura-7"
-      },
-      {
-        id: "retreats",
-        num: "08",
-        title: "Longer Trips & Retreats",
-        desc: "Multi-day runs, farm luxe retreats, and creative camps.",
-        aura: "aura-8"
-      }
-    ];
-
-    // 3. Activities inside each of the 8 categories
-    const ACTIVITIES = [
-      // 01 Movement & Yoga
-      {
-        cat: "movement",
-        title: "St. Mark's Cathedral Monday Yoga",
-        duration: "short",
-        durationLabel: "1.5 hrs",
-        date: "weekday",
-        dateLabel: "Mondays, 6:30 PM",
-        price: "free",
-        priceLabel: "Donation-based",
-        notes: "A gentle practice open to all. Doors open at 6:00 PM. 1245 10th Ave. E, Seattle WA 98102 · 206-323-0300."
-      },
-      {
-        cat: "movement",
-        title: "Run Club",
-        duration: "short",
-        durationLabel: "1 hr",
-        date: "weekday",
-        dateLabel: "Thursday mornings",
-        price: "free",
-        priceLabel: "Free",
-        notes: "Casual pace, good conversation, and optional coffee afterward."
-      },
-      {
-        cat: "movement",
-        title: "Aerial Silks Class",
-        duration: "short",
-        durationLabel: "1.5 hrs",
-        date: "flexible",
-        dateLabel: "Flexible",
-        price: "mid",
-        priceLabel: "$35–$45",
-        notes: "Beginner-friendly silks drop-in where we learn a few climbs and poses."
-      },
-
-      // 02 Wellness & Breathwork
-      {
-        cat: "wellness",
-        title: "Casorie Breathwork at Ritual House",
-        duration: "short",
-        durationLabel: "1.5 hrs",
-        date: "flexible",
-        dateLabel: "Pick a date",
-        price: "mid",
-        priceLabel: "$35–$60",
-        notes: "Guided breathwork session at Ritual House to reset and recharge."
-      },
-      {
-        cat: "wellness",
-        title: "Breathwork & Sound Session",
-        duration: "short",
-        durationLabel: "1–1.5 hrs",
-        date: "weekend",
-        dateLabel: "Weekends",
-        price: "low",
-        priceLabel: "$20–$30",
-        notes: "Low-key wellness evening or weekend morning reset around Seattle."
-      },
-
-      // 03 Creative & Making
-      {
-        cat: "creative",
-        title: "Pottery Night",
-        duration: "half",
-        durationLabel: "2–3 hrs",
-        date: "flexible",
-        dateLabel: "Flexible",
-        price: "mid",
-        priceLabel: "$50–$85",
-        notes: "Wheel throwing or hand-building session at a local Seattle studio."
-      },
-      {
-        cat: "creative",
-        title: "Sip and Sculpt",
-        duration: "half",
-        durationLabel: "2 hrs",
-        date: "weekend",
-        dateLabel: "Weekends",
-        price: "mid",
-        priceLabel: "$45–$65",
-        notes: "Air-dry clay sculpting with a drink in hand."
-      },
-      {
-        cat: "creative",
-        title: "Painting & Prosecco / Acrylic Workshop",
-        duration: "half",
-        durationLabel: "2–3 hrs",
-        date: "weekend",
-        dateLabel: "Weekends",
-        price: "mid",
-        priceLabel: "$40–$65",
-        notes: "Relaxed acrylic painting workshop with good music and drinks."
-      },
-
-      // 04 Coffee & Good Causes
-      {
-        cat: "coffee",
-        title: "Coffee Catch-Up (or Cat & Cloud Coffee)",
-        duration: "short",
-        durationLabel: "1 hr",
-        date: "flexible",
-        dateLabel: "Anytime",
-        price: "low",
-        priceLabel: "$6–$15",
-        notes: "Grab a latte, catch up properly, and maybe take a quick walk."
-      },
-      {
-        cat: "coffee",
-        title: "Give Blood Together",
-        duration: "short",
-        durationLabel: "1 hr",
-        date: "weekday",
-        dateLabel: "Weekdays",
-        price: "free",
-        priceLabel: "Free",
-        notes: "Donate blood together and grab snacks or coffee right afterward."
-      },
-
-      // 05 This Weekend
-      {
-        cat: "weekend",
-        title: "Holiday Night Markets",
-        duration: "half",
-        durationLabel: "2–3 hrs",
-        date: "weekend",
-        dateLabel: "This weekend",
-        price: "free",
-        priceLabel: "Free entry",
-        notes: "Browse local makers, grab warm drinks, and soak up the lights."
-      },
-      {
-        cat: "weekend",
-        title: "Art Walk",
-        duration: "half",
-        durationLabel: "2 hrs",
-        date: "weekday",
-        dateLabel: "Evening",
-        price: "free",
-        priceLabel: "Free",
-        notes: "Stroll neighborhood galleries and stop for a bite or drink."
-      },
-      {
-        cat: "weekend",
-        title: "Winterfest",
-        duration: "half",
-        durationLabel: "2–3 hrs",
-        date: "weekend",
-        dateLabel: "Weekends",
-        price: "free",
-        priceLabel: "Free",
-        notes: "Seasonal Seattle Center lights, performances, and cozy wanderings."
-      },
-      {
-        cat: "weekend",
-        title: "Pop-Up Acrylic Workshop / Sip & Sculpt",
-        duration: "half",
-        durationLabel: "2–3 hrs",
-        date: "weekend",
-        dateLabel: "This weekend",
-        price: "mid",
-        priceLabel: "$40–$65",
-        notes: "Rotating weekend creative pop-up—check what's on the calendar."
-      },
-
-      // 06 Culture, Plays & Nights Out
-      {
-        cat: "culture",
-        title: "Peter Pan Goes Wrong & Local Plays",
-        duration: "half",
-        durationLabel: "2.5 hrs",
-        date: "weekend",
-        dateLabel: "Evenings / Weekends",
-        price: "mid",
-        priceLabel: "$35–$90",
-        notes: "Live theater night in Seattle—always a great excuse to dress up a bit."
-      },
-      {
-        cat: "culture",
-        title: "Storytelling Event",
-        duration: "short",
-        durationLabel: "1.5–2 hrs",
-        date: "weekday",
-        dateLabel: "Weeknights",
-        price: "low",
-        priceLabel: "$15–$25",
-        notes: "Live personal storytelling night around town."
-      },
-      {
-        cat: "culture",
-        title: "Movie Night",
-        duration: "half",
-        durationLabel: "2.5 hrs",
-        date: "flexible",
-        dateLabel: "Anytime",
-        price: "low",
-        priceLabel: "Free–$20",
-        notes: "Indie theater screening or a cozy living-room movie night."
-      },
-      {
-        cat: "culture",
-        title: "Vintage Photo Booth + Fairmont Olympic Hotel",
-        duration: "short",
-        durationLabel: "1.5 hrs",
-        date: "flexible",
-        dateLabel: "Flexible",
-        price: "low",
-        priceLabel: "$10–$30",
-        notes: "Hunt down a classic Seattle vintage photo booth and grab a drink at the Fairmont Olympic Hotel."
-      },
-
-      // 07 Adventures & Day Trips
-      {
-        cat: "adventures",
-        title: "Scenic Hot Springs",
-        duration: "full",
-        durationLabel: "Full day",
-        date: "weekend",
-        dateLabel: "Weekends",
-        price: "low",
-        priceLabel: "$15–$30",
-        notes: "Hike in and soak in the mountain hot springs—worth the early start."
-      },
-      {
-        cat: "adventures",
-        title: "Gothic Basin Trail / Fremont Lookout / Artist Point",
-        duration: "full",
-        durationLabel: "Full day",
-        date: "weekend",
-        dateLabel: "Weekends",
-        price: "free",
-        priceLabel: "Free (Pass)",
-        notes: "Big Pacific Northwest alpine views and a solid day on the trail."
-      },
-      {
-        cat: "adventures",
-        title: "Cattle Point Lighthouse & Outlook Inn (Orcas Island)",
-        duration: "full",
-        durationLabel: "Full day / Overnight",
-        date: "weekend",
-        dateLabel: "Weekends",
-        price: "mid",
-        priceLabel: "$40–$100+",
-        notes: "Ferry day trip to the San Juans for lighthouse views and island hangs."
-      },
-      {
-        cat: "adventures",
-        title: "Cape Flattery & Abby's Landing",
-        duration: "full",
-        durationLabel: "Full day",
-        date: "weekend",
-        dateLabel: "Weekends",
-        price: "low",
-        priceLabel: "Gas / Pass",
-        notes: "Dramatic coastal overlooks and bluff walks."
-      },
-      {
-        cat: "adventures",
-        title: "Bella Luna Farms / Chateau Ste. Michelle / The Gorge",
-        duration: "half",
-        durationLabel: "Half–Full day",
-        date: "weekend",
-        dateLabel: "Weekends",
-        price: "mid",
-        priceLabel: "$30–$95",
-        notes: "Farm lunch, Woodinville wine tasting, or a Gorge concert/road trip."
-      },
-
-      // 08 Longer Trips & Retreats
-      {
-        cat: "retreats",
-        title: "The Tide Run Adventures",
-        duration: "multi",
-        durationLabel: "Multi-day",
-        date: "weekend",
-        dateLabel: "Scheduled dates",
-        price: "high",
-        priceLabel: "$100+",
-        notes: "Multi-day trail/coastal running adventure with great people."
-      },
-      {
-        cat: "retreats",
-        title: "Farm Luxe Retreats",
-        duration: "multi",
-        durationLabel: "Weekend / Multi-day",
-        date: "weekend",
-        dateLabel: "Pick a weekend",
-        price: "high",
-        priceLabel: "$100+",
-        notes: "Slow mornings, good food, and a full weekend reset outside the city."
-      },
-      {
-        cat: "retreats",
-        title: "Camp Craftaway",
-        duration: "multi",
-        durationLabel: "Weekend / Multi-day",
-        date: "weekend",
-        dateLabel: "Scheduled dates",
-        price: "high",
-        priceLabel: "$100+",
-        notes: "Creative camp weekend packed with hands-on making and new friends."
-      }
-    ];
-
-    let activeCategory = null;
-    let activeMessage = "";
-
-    const homeView = document.getElementById("homeView");
-    const detailView = document.getElementById("detailView");
-    const categoryGrid = document.getElementById("categoryGrid");
-    const detailTitle = document.getElementById("detailTitle");
-    const activityGrid = document.getElementById("activityGrid");
-    const backBtn = document.getElementById("backBtn");
-
-    const durationFilter = document.getElementById("durationFilter");
-    const dateFilter = document.getElementById("dateFilter");
-    const priceFilter = document.getElementById("priceFilter");
-
-    const rsvpModal = document.getElementById("rsvpModal");
-    const modalTitle = document.getElementById("modalTitle");
-    const msgPreview = document.getElementById("msgPreview");
-    const smsLink = document.getElementById("smsLink");
-    const emailLink = document.getElementById("emailLink");
-    const copyBtn = document.getElementById("copyBtn");
-    const closeModalBtn = document.getElementById("closeModalBtn");
-
-    // Render the 8 big categories
-    function renderCategories() {
-      categoryGrid.innerHTML = "";
-      CATEGORIES.forEach((cat) => {
-        const count = ACTIVITIES.filter((a) => a.cat === cat.id).length;
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = `cat-card ${cat.aura}`;
-        card.innerHTML = `
-          <div class="cat-top">
-            <span class="cat-badge">${cat.num}</span>
-            <span class="cat-count">${count} option${count === 1 ? "" : "s"} →</span>
-          </div>
-          <div class="cat-body">
-            <div class="cat-title">${cat.title}</div>
-            <div class="cat-desc">${cat.desc}</div>
-          </div>
-        `;
-        card.addEventListener("click", () => openCategory(cat.id));
-        categoryGrid.appendChild(card);
-      });
-    }
-
-    function openCategory(catId) {
-      activeCategory = CATEGORIES.find((c) => c.id === catId);
-      detailTitle.textContent = activeCategory.title;
-      durationFilter.value = "all";
-      dateFilter.value = "all";
-      priceFilter.value = "all";
-      homeView.classList.add("hidden");
-      detailView.classList.remove("hidden");
-      renderActivities();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function renderActivities() {
-      const dur = durationFilter.value;
-      const dt = dateFilter.value;
-      const pr = priceFilter.value;
-
-      const filtered = ACTIVITIES.filter((item) => {
-        if (item.cat !== activeCategory.id) return false;
-        if (dur !== "all" && item.duration !== dur) return false;
-        if (dt !== "all" && item.date !== dt) return false;
-        if (pr !== "all" && item.price !== pr) return false;
-        return true;
-      });
-
-      activityGrid.innerHTML = "";
-      if (filtered.length === 0) {
-        activityGrid.innerHTML = `<div class="empty-state">No matches for those filters — try switching a filter back to "Any"!</div>`;
-        return;
-      }
-
-      filtered.forEach((item) => {
-        const card = document.createElement("article");
-        card.className = "act-card";
-        card.innerHTML = `
-          <div class="act-title">${item.title}</div>
-          <div class="act-pills">
-            <span class="pill blue">${item.durationLabel}</span>
-            <span class="pill yellow">${item.dateLabel}</span>
-            <span class="pill green">${item.priceLabel}</span>
-          </div>
-          <p class="act-notes">${item.notes}</p>
-          <div class="act-footer">
-            <button class="rsvp-btn" type="button">Count Me In</button>
-          </div>
-        `;
-        card.querySelector(".rsvp-btn").addEventListener("click", () => openModal(item));
-        activityGrid.appendChild(card);
-      });
-    }
-
-    function openModal(item) {
-      activeMessage = `Hey ${ANN_CONTACT.name}! I'm in for "${item.title}" (${item.durationLabel}, ${item.dateLabel}, ${item.priceLabel}). When works for you?`;
-      modalTitle.textContent = item.title;
-      msgPreview.textContent = activeMessage;
-      smsLink.href = `sms:${ANN_CONTACT.phone}?&body=${encodeURIComponent(activeMessage)}`;
-      emailLink.href = `mailto:${ANN_CONTACT.email}?subject=${encodeURIComponent("Let's Hang Out: " + item.title)}&body=${encodeURIComponent(activeMessage)}`;
-      copyBtn.textContent = "Copy Message";
-      rsvpModal.classList.remove("hidden");
-    }
-
-    backBtn.addEventListener("click", () => {
-      detailView.classList.add("hidden");
-      homeView.classList.remove("hidden");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    [durationFilter, dateFilter, priceFilter].forEach((el) =>
-      el.addEventListener("change", renderActivities)
-    );
-
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(activeMessage);
-        copyBtn.textContent = "Copied!";
-      } catch {
-        copyBtn.textContent = "Select & copy above";
-      }
-    });
-
-    closeModalBtn.addEventListener("click", () => rsvpModal.classList.add("hidden"));
-    rsvpModal.addEventListener("click", (e) => {
-      if (e.target === rsvpModal) rsvpModal.classList.add("hidden");
-    });
-
-    renderCategories();
-  </script>
-</body>
-</html>
+    .card-notes {
+      font-size: 0.88
