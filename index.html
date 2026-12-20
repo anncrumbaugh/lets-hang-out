@@ -138,7 +138,7 @@
 
     header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 34px;
     }
 
     .banner-title {
@@ -172,6 +172,83 @@
       transform: translateY(-2px);
     }
 
+    /* Section Headings */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      margin-top: 12px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Upcoming Events Grid */
+    .upcoming-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 42px;
+    }
+
+    .upcoming-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(24, 26, 32, 0.12);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 28px rgba(24, 26, 32, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .upcoming-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(24, 26, 32, 0.1);
+    }
+
+    .upcoming-month {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .upcoming-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .upcoming-meta {
+      font-size: 0.88rem;
+      color: #2f3442;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .upcoming-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
     /* Filters Bar (Date/Day & Cost only) */
     .filters-bar {
       display: grid;
@@ -181,7 +258,7 @@
       border: 1px solid var(--line);
       border-radius: 20px;
       padding: 16px 18px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       align-items: end;
       backdrop-filter: blur(8px);
     }
@@ -348,6 +425,10 @@
       cursor: pointer;
     }
 
+    .count-btn:hover {
+      background: #2f3545;
+    }
+
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
@@ -507,6 +588,19 @@
       <button class="surprise-btn" id="surpriseBtn" type="button">Surprise me</button>
     </header>
 
+    <!-- Confirmed / Upcoming Events -->
+    <div class="section-head">
+      <h2 class="section-title">Upcoming</h2>
+      <span class="section-sub">On the calendar</span>
+    </div>
+    <section class="upcoming-grid" id="upcomingGrid"></section>
+
+    <!-- Pitch an Idea Categories -->
+    <div class="section-head">
+      <h2 class="section-title">Pitch an idea</h2>
+      <span class="section-sub">Pick a vibe</span>
+    </div>
+
     <div class="filters-bar">
       <div class="filter-group">
         <label for="dateFilter">Date / Day</label>
@@ -551,18 +645,20 @@
           <input id="friendName" type="text" placeholder="Your name" required />
         </div>
 
-        <div class="field">
-          <label for="whenDate">When (Date)</label>
-          <input id="whenDate" type="date" required />
-        </div>
+        <div id="pitchFields">
+          <div class="field">
+            <label for="whenDate">When (Date)</label>
+            <input id="whenDate" type="date" />
+          </div>
 
-        <div class="field">
-          <label for="whereTime">Where (Time)</label>
-          <input id="whereTime" type="time" required />
+          <div class="field">
+            <label for="whereTime">Where (Time)</label>
+            <input id="whereTime" type="time" />
+          </div>
         </div>
 
         <div class="modal-actions">
-          <button class="action-btn action-primary" type="submit">Count me in</button>
+          <button class="action-btn action-primary" id="submitBtn" type="submit">Count me in</button>
           <button class="action-btn action-close" id="closeModalBtn" type="button">Cancel</button>
         </div>
         <div class="status-msg" id="statusMsg"></div>
@@ -573,6 +669,12 @@
   <script>
     const SITE_PASSWORD = "password";
     const GROUP_CHAT_URL = "https://chat.whatsapp.com/Gn2b9QTI5KyLh25PtYJ7Rb";
+
+    const CONTACTS = {
+      ann: { name: "Ann Crumbaugh", whatsapp: "13098385353" },
+      mitch: { name: "Mitch", whatsapp: "14252311604" },
+      avi: { name: "Avi", whatsapp: "16304870039" }
+    };
 
     function checkPassword(e) {
       if (e) e.preventDefault();
@@ -593,6 +695,33 @@
       }
       return false;
     }
+
+    const UPCOMING_EVENTS = [
+      {
+        id: "bread-making",
+        month: "January 2027",
+        title: "Bread Making Workshop",
+        when: "Saturday, January 16, 2027",
+        organizer: CONTACTS.mitch,
+        overview: "Organized by Mitch. Let Mitch know you're coming — no payment needed right now."
+      },
+      {
+        id: "cafe-lolo",
+        month: "February 2027",
+        title: "Cafe Lolo Dinner",
+        when: "Thursday, February 18, 2027 · 7:00 PM",
+        organizer: CONTACTS.ann,
+        overview: "Dinner at Cafe Lolo, Thursday, February 18th at 7:00 PM. Click Count me in to let Ann know you're coming."
+      },
+      {
+        id: "whistler-ski",
+        month: "March 2027",
+        title: "Ski Trip to Whistler",
+        when: "March 2027",
+        organizer: CONTACTS.avi,
+        overview: "Organized by Avi. Let Avi know you're coming — no payment needed right now."
+      }
+    ];
 
     const CATEGORIES = [
       {
@@ -663,6 +792,7 @@
       }
     ];
 
+    const upcomingGrid = document.getElementById("upcomingGrid");
     const dateFilter = document.getElementById("dateFilter");
     const costFilter = document.getElementById("costFilter");
     const resetBtn = document.getElementById("resetBtn");
@@ -673,13 +803,35 @@
     const modalTitle = document.getElementById("modalTitle");
     const modalOverview = document.getElementById("modalOverview");
     const rsvpForm = document.getElementById("rsvpForm");
+    const pitchFields = document.getElementById("pitchFields");
     const friendNameInput = document.getElementById("friendName");
     const whenDateInput = document.getElementById("whenDate");
     const whereTimeInput = document.getElementById("whereTime");
+    const submitBtn = document.getElementById("submitBtn");
     const closeModalBtn = document.getElementById("closeModalBtn");
     const statusMsg = document.getElementById("statusMsg");
 
-    let activeCategory = null;
+    let activeMode = "pitch"; // "pitch" or "upcoming"
+    let activeItem = null;
+
+    function renderUpcoming() {
+      upcomingGrid.innerHTML = "";
+      UPCOMING_EVENTS.forEach((ev) => {
+        const card = document.createElement("article");
+        card.className = "upcoming-card";
+        card.innerHTML = `
+          <div>
+            <div class="upcoming-month">${ev.month}</div>
+            <h3 class="upcoming-title">${ev.title}</h3>
+            <div class="upcoming-meta">${ev.when}</div>
+            <p class="upcoming-note">${ev.overview}</p>
+          </div>
+          <button class="count-btn" type="button">Count me in</button>
+        `;
+        card.querySelector(".count-btn").addEventListener("click", () => openUpcomingModal(ev));
+        upcomingGrid.appendChild(card);
+      });
+    }
 
     function renderCategories() {
       const dt = dateFilter.value;
@@ -717,17 +869,36 @@
           </div>
           <button class="count-btn" type="button">Count me in</button>
         `;
-        card.addEventListener("click", () => openModal(cat));
+        card.addEventListener("click", () => openPitchModal(cat));
         eventGrid.appendChild(card);
       });
     }
 
-    function openModal(cat) {
-      activeCategory = cat;
+    function openUpcomingModal(ev) {
+      activeMode = "upcoming";
+      activeItem = ev;
+      modalTitle.textContent = ev.title;
+      modalOverview.textContent = `${ev.when}. ${ev.overview}`;
+      pitchFields.classList.add("hidden");
+      whenDateInput.required = false;
+      whereTimeInput.required = false;
+      submitBtn.textContent = `Message ${ev.organizer.name.split(" ")[0]}`;
+      statusMsg.textContent = "";
+      rsvpModal.classList.remove("hidden");
+      friendNameInput.focus();
+    }
+
+    function openPitchModal(cat) {
+      activeMode = "pitch";
+      activeItem = cat;
       modalTitle.textContent = cat.title;
       modalOverview.textContent = cat.overview;
+      pitchFields.classList.remove("hidden");
+      whenDateInput.required = true;
+      whereTimeInput.required = true;
       whenDateInput.value = cat.defaultDate || "";
       whereTimeInput.value = cat.defaultTime || "";
+      submitBtn.textContent = "Count me in";
       statusMsg.textContent = "";
       rsvpModal.classList.remove("hidden");
       friendNameInput.focus();
@@ -735,19 +906,40 @@
 
     surpriseBtn.addEventListener("click", () => {
       const pick = CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)];
-      openModal(pick);
+      openPitchModal(pick);
     });
 
     rsvpForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!activeCategory) return;
+      if (!activeItem) return;
 
       const name = friendNameInput.value.trim();
+
+      if (activeMode === "upcoming") {
+        const org = activeItem.organizer;
+        const message = `Hey ${org.name.split(" ")[0]}! ${name} is coming to "${activeItem.title}" (${activeItem.when}) — count me in!`;
+
+        if (org.whatsapp) {
+          const waUrl = `https://wa.me/${org.whatsapp}?text=${encodeURIComponent(message)}`;
+          window.open(waUrl, "_blank", "noopener,noreferrer");
+          statusMsg.textContent = `Opening WhatsApp to message ${org.name}!`;
+        } else {
+          try {
+            await navigator.clipboard.writeText(message);
+            statusMsg.textContent = `Copied! Paste this in the group chat to let ${org.name} know.`;
+          } catch {
+            statusMsg.textContent = `Opening group chat — let ${org.name} know you're in!`;
+          }
+          window.open(GROUP_CHAT_URL, "_blank", "noopener,noreferrer");
+        }
+        return;
+      }
+
       const whenDate = whenDateInput.value;
       const whereTime = whereTimeInput.value;
 
       const message =
-        `Hey everyone! ${name} is down for "${activeCategory.title}" — count me in!\n` +
+        `Hey everyone! ${name} is down for "${activeItem.title}" — count me in!\n` +
         `When: ${whenDate}\n` +
         `Where (Time): ${whereTime}`;
 
@@ -776,6 +968,7 @@
       if (e.target === rsvpModal) rsvpModal.classList.add("hidden");
     });
 
+    renderUpcoming();
     renderCategories();
   </script>
 </body>
