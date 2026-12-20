@@ -21,7 +21,9 @@
       --shadow-hover: 0 14px 36px rgba(176, 59, 92, 0.14);
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -50,10 +52,86 @@
       background-attachment: fixed;
     }
 
+    body.locked .page-shell {
+      filter: blur(14px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Password Lock Overlay */
+    .gate-backdrop {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(246, 241, 242, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 200;
+    }
+
+    body.locked .gate-backdrop {
+      display: flex;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 380px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(24px) saturate(140%);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 26px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow-hover);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .gate-title {
+      font-size: 1.65rem;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      color: var(--pink);
+    }
+
+    .gate-copy {
+      font-size: 0.9rem;
+      color: var(--pink-dark);
+      opacity: 0.88;
+    }
+
+    .gate-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--pink-dark);
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--pink-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .gate-input:focus {
+      outline: none;
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px var(--pink-soft);
+    }
+
+    .gate-error {
+      min-height: 18px;
+      font-size: 0.82rem;
+      color: var(--pink-dark);
+    }
+
     .page-shell {
       max-width: 1120px;
       margin: 0 auto;
       padding: 48px 24px 72px;
+      transition: filter 0.2s ease;
     }
 
     /* Header */
@@ -215,7 +293,7 @@
       opacity: 0.85;
     }
 
-    /* Upcoming Events — no background box, vertical calendar stack */
+    /* Upcoming — no background box, vertical calendar stack */
     .events-section {
       padding: 4px 0 0;
     }
@@ -486,7 +564,24 @@
     }
   </style>
 </head>
-<body>
+<body class="locked">
+  <div class="gate-backdrop" id="gateBackdrop" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <form class="gate-card" id="gateForm">
+      <h2 class="gate-title" id="gateTitle">Enter password</h2>
+      <p class="gate-copy">Unlocked for this session once verified.</p>
+      <input
+        class="gate-input"
+        id="gateInput"
+        type="password"
+        placeholder="Password"
+        autocomplete="current-password"
+        required
+      />
+      <div class="gate-error" id="gateError" role="status" aria-live="polite"></div>
+      <button class="submit-btn" type="submit">Unlock</button>
+    </form>
+  </div>
+
   <main class="page-shell">
     <header class="hero">
       <div class="hero-top">
@@ -494,15 +589,15 @@
         <button class="surprise-btn" id="surpriseBtn" type="button">Surprise me</button>
       </div>
 
-      <div class="filter-bar" aria-label="Filter hangouts and upcoming events">
+      <div class="filter-bar" aria-label="Filter hangouts and upcoming items">
         <div class="filter-group">
           <span class="filter-label">Category</span>
           <select class="filter-select" id="filterCategory" aria-label="Filter by category">
             <option value="all">All</option>
-            <option value="Everyday Hangs">Everyday Hangs</option>
-            <option value="Side Quests">Side Quests</option>
+            <option value="Plans">Plans</option>
+            <option value="Errands">Errands</option>
             <option value="Get Outside">Get Outside</option>
-            <option value="Out and About">Out and About</option>
+            <option value="Events">Events</option>
             <option value="Longer Adventures">Longer Adventures</option>
           </select>
         </div>
@@ -533,7 +628,7 @@
 
     <section class="events-section" aria-labelledby="eventsHeading">
       <div class="section-header">
-        <h2 class="section-title" id="eventsHeading">Upcoming Events</h2>
+        <h2 class="section-title" id="eventsHeading">Upcoming</h2>
         <span class="section-count" id="eventsCount">3 events</span>
       </div>
       <div class="events-list" id="eventsList"></div>
@@ -597,6 +692,8 @@
 
   <script>
     const ANN_PHONE_NUMBER = "+13098385353";
+    const PASSCODE = "hangout";
+    const AUTH_KEY = "lets_hang_out_unlocked";
 
     const CATEGORIES = [
       {
@@ -607,13 +704,13 @@
       },
       {
         name: "Errands",
-        subtitle: "Or field trips,
+        subtitle: "Or field trips",
         prices: ["Free"],
         availability: ["Weekend"]
       },
       {
         name: "Get Outside",
-        subtitle: "All putdoor activities",
+        subtitle: "All outdoor activities",
         prices: ["Free", "$", "$$"],
         availability: ["Weekday", "Weekend"]
       },
@@ -636,7 +733,7 @@
         title: "Bread Making Workshop",
         date: "January 16",
         host: "Mitch",
-        category: "Out and About",
+        category: "Events",
         price: "$$",
         availability: "Weekend"
       },
@@ -644,7 +741,7 @@
         title: "Cafe Lolo Dinner",
         date: "February 18 · 7:00 p.m.",
         host: "Ann",
-        category: "Everyday Hangs",
+        category: "Plans",
         price: "$$",
         availability: "Weekday"
       },
@@ -657,6 +754,10 @@
         availability: "Weekend"
       }
     ];
+
+    const gateForm = document.getElementById("gateForm");
+    const gateInput = document.getElementById("gateInput");
+    const gateError = document.getElementById("gateError");
 
     const pillRow = document.getElementById("pillRow");
     const eventsList = document.getElementById("eventsList");
@@ -672,6 +773,27 @@
     const hangoutForm = document.getElementById("hangoutForm");
 
     let activeCategory = CATEGORIES[0];
+
+    function syncGateState() {
+      const unlocked = sessionStorage.getItem(AUTH_KEY) === "1";
+      document.body.classList.toggle("locked", !unlocked);
+      if (!unlocked) {
+        gateInput.focus();
+      }
+    }
+
+    gateForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (gateInput.value === PASSCODE) {
+        sessionStorage.setItem(AUTH_KEY, "1");
+        gateError.textContent = "";
+        gateInput.value = "";
+        syncGateState();
+      } else {
+        gateError.textContent = "Incorrect password.";
+        gateInput.select();
+      }
+    });
 
     function renderPills() {
       const catVal = filterCategory.value;
@@ -712,7 +834,7 @@
       eventsCount.textContent = `${filtered.length} ${filtered.length === 1 ? "event" : "events"}`;
 
       if (filtered.length === 0) {
-        eventsList.innerHTML = `<div class="empty-state">No upcoming events match those filters yet. Click a category above to pitch one!</div>`;
+        eventsList.innerHTML = `<div class="empty-state">No upcoming items match those filters yet. Click a category above to pitch one!</div>`;
         return;
       }
 
@@ -792,9 +914,8 @@
     filterPrice.addEventListener("change", applyFilters);
     filterAvailability.addEventListener("change", applyFilters);
 
+    syncGateState();
     applyFilters();
   </script>
 </body>
 </html>
-
-```
