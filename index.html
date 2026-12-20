@@ -22,6 +22,8 @@
       --red: #ff8a65;
       --yellow: #ffd966;
       --green: #7dd8a8;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1da851;
       --radius-lg: 28px;
       --radius-md: 20px;
       --radius-pill: 999px;
@@ -80,7 +82,27 @@
       font-size: 1.05rem;
       color: var(--muted);
       max-width: 520px;
-      margin: 0 auto;
+      margin: 0 auto 18px;
+    }
+
+    .group-chat-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--whatsapp);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.92rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .group-chat-btn:hover {
+      background: var(--whatsapp-dark);
+      transform: translateY(-2px);
     }
 
     /* Filters Bar */
@@ -297,4 +319,259 @@
     }
 
     .card-notes {
-      font-size: 0.88
+      font-size: 0.88rem;
+      line-height: 1.45;
+      opacity: 0.94;
+      margin-bottom: 18px;
+    }
+
+    .rsvp-btn {
+      align-self: flex-start;
+      background: rgba(28, 34, 48, 0.88);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .rsvp-btn:hover {
+      background: #1c2230;
+      transform: scale(1.03);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 20px;
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Modal */
+    .hidden {
+      display: none !important;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 34, 48, 0.45);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(28, 34, 48, 0.25);
+    }
+
+    .modal h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .msg-preview {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .action-link {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .action-whatsapp { background: var(--whatsapp); color: #ffffff; }
+    .action-primary { background: var(--blue-deep); color: #ffffff; }
+    .action-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .action-close { background: transparent; color: var(--muted); margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="eyebrow">Seattle Hangout Menu</span>
+      <h1>Let's Hang Out</h1>
+      <p class="subtitle">
+        Filter by duration, date, or cost, pick what sounds fun, and send me a quick note.
+      </p>
+      <a
+        class="group-chat-btn"
+        href="https://chat.whatsapp.com/Gn2b9QTI5KyLh25PtYJ7Rb"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Join the Group Chat
+      </a>
+    </header>
+
+    <div class="filters-bar">
+      <div class="filter-group">
+        <label for="durationFilter">Duration</label>
+        <select id="durationFilter">
+          <option value="all">Any duration</option>
+          <option value="short">Quick (1–2 hrs)</option>
+          <option value="half">Half day (2–5 hrs)</option>
+          <option value="full">Full day</option>
+          <option value="multi">Multi-day</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="dateFilter">Date / Day</label>
+        <select id="dateFilter">
+          <option value="all">Anytime</option>
+          <option value="weekday">Weekdays</option>
+          <option value="weekend">Weekends</option>
+          <option value="flexible">Flexible</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="costFilter">Cost</label>
+        <select id="costFilter">
+          <option value="all">Any cost</option>
+          <option value="free">Free / Donation</option>
+          <option value="low">$ (Under $30)</option> <option value="mid">$$ ($30–$100)</option> <option value="high">$$$ ($100+)</option>
+        </select>
+      </div>
+
+      <button class="reset-btn" id="resetBtn" type="button">Reset Filters</button>
+    </div>
+
+    <main class="event-grid" id="eventGrid"></main>
+  </div>
+
+  <!-- RSVP Modal -->
+  <div class="modal-backdrop hidden" id="rsvpModal">
+    <div class="modal">
+      <h2 id="modalTitle">Count Me In!</h2>
+      <p>Send a quick note to lock it in:</p>
+      <div class="msg-preview" id="msgPreview"></div>
+      <div class="modal-actions">
+        <a
+          class="action-link action-whatsapp"
+          href="https://chat.whatsapp.com/Gn2b9QTI5KyLh25PtYJ7Rb"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Join the Group Chat
+        </a>
+        <a class="action-link action-primary" id="smsLink" href="#">Text Ann</a>
+        <a class="action-link action-secondary" id="emailLink" href="#">Email Ann</a>
+        <button class="action-link action-secondary" id="copyBtn" type="button">Copy Message</button>
+        <button class="action-link action-close" id="closeModalBtn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Update with your real phone/email before sharing
+    const ANN_CONTACT = {
+      name: "Ann",
+      phone: "2065550199",
+      email: "ann@example.com"
+    };
+
+    const EVENTS = [
+      {
+        num: "01",
+        aura: "aura-1",
+        title: "Madison Park Run Club",
+        duration: "short",
+        durationLabel: "1 hr",
+        date: "weekday",
+        dateLabel: "Thursdays, 7:00 AM",
+        cost: "free",
+        costLabel: "Free",
+        notes: "Meet at Madison Park Starbucks at 7:00 a.m. Casual pace, good conversation, and optional coffee after."
+      },
+      {
+        num: "02",
+        aura: "aura-2",
+        title: "Yoga at St. Mark's Cathedral",
+        duration: "short",
+        durationLabel: "1.5 hrs",
+        date: "weekday",
+        dateLabel: "Mondays, 6:30 PM",
+        cost: "free",
+        costLabel: "Donation-based",
+        notes: "A gentle practice open to all. Doors open at 6:00 p.m. 1245 10th Ave. E, Seattle WA 98102 · 206-323-0300."
+      },
+      {
+        num: "03",
+        aura: "aura-3",
+        title: "Longer Adventure",
+        duration: "multi",
+        durationLabel: "Multi-day",
+        date: "weekend",
+        dateLabel: "Weekends",
+        cost: "high",
+        costLabel: "$100+",
+        notes: "Big getaways and retreats—think The Tide Run Adventures, Farm Luxe Retreats, Camp Craftaway, or Orcas Island."
+      },
+      {
+        num: "04",
+        aura: "aura-4",
+        title: "Movies",
+        duration: "half",
+        durationLabel: "2–3 hrs",
+        date: "flexible",
+        dateLabel: "Flexible",
+        cost: "low",
+        costLabel: "Free–$20",
+        notes: "Indie theater screenings or a cozy movie night in."
+      },
+      {
+        num: "05",
+        aura: "aura-5",
+        title: "Hiking",
+        duration: "full",
+        durationLabel: "Full day",
+        date: "weekend",
+        dateLabel: "Weekends",
+        cost: "free",
+        costLabel: "Free (Pass)",
+        notes: "Trails like Gothic Basin, Fremont Lookout, Artist Point, or Scenic Hot Springs."
+      },
+      {
