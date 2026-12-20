@@ -3,32 +3,31 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Let's Hang Out — Seattle</title>
+  <title>Let's Hang Out</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f7f8fc;
-      --text: #1c2230;
-      --muted: #647087;
-      --border: rgba(28, 34, 48, 0.08);
-      --blue: #9cb4f8;
-      --blue-deep: #4e6fd8;
-      --red: #ff8a65;
-      --red-deep: #d64532;
-      --yellow: #ffd966;
-      --green: #7dd8a8;
-      --whatsapp: #25d366;
-      --whatsapp-dark: #1da851;
-      --radius-lg: 28px;
-      --radius-md: 20px;
-      --radius-pill: 999px;
-      --shadow: 0 14px 40px rgba(28, 34, 48, 0.08);
+      --paper: #f7f4ee;
+      --card-base: #fcfaf6;
+      --ink: #2b3545;
+      --indigo: #39558a;
+      --muted: #667080;
+      --line: rgba(43, 53, 69, 0.12);
+      --sage: #5c7a5b;
+      --sage-deep: #2f5739;
+      --ochre: #c8964e;
+      --rose: #d99b9e;
+      --lavender: #b9b2d8;
+      --whatsapp: #2f6f4e;
+      --whatsapp-dark: #23553b;
+      --danger: #9e3f3a;
+      --radius: 22px;
+      --pill: 999px;
     }
 
     * {
@@ -38,12 +37,33 @@
     }
 
     body {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
+      position: relative;
+      /* Subtle watercolor paper + linen weave texture */
+      background-image:
+        radial-gradient(ellipse at 12% 10%, rgba(185, 178, 216, 0.24), transparent 46%),
+        radial-gradient(ellipse at 88% 18%, rgba(217, 155, 158, 0.18), transparent 44%),
+        radial-gradient(ellipse at 78% 88%, rgba(92, 122, 91, 0.16), transparent 48%),
+        radial-gradient(ellipse at 18% 85%, rgba(200, 150, 78, 0.14), transparent 45%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(43, 53, 69, 0.015) 0px,
+          rgba(43, 53, 69, 0.015) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(43, 53, 69, 0.015) 0px,
+          rgba(43, 53, 69, 0.015) 1px,
+          transparent 1px,
+          transparent 4px
+        );
     }
 
     .hidden {
@@ -57,396 +77,322 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(156, 180, 248, 0.35), transparent 45%),
-        radial-gradient(circle at 85% 25%, rgba(255, 138, 101, 0.28), transparent 45%),
-        radial-gradient(circle at 75% 85%, rgba(125, 216, 168, 0.3), transparent 45%),
-        #ffffff;
     }
 
     .gate-card {
       width: 100%;
-      max-width: 400px;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 32px 28px;
-      box-shadow: 0 22px 60px rgba(28, 34, 48, 0.12);
+      max-width: 390px;
+      background: rgba(252, 250, 246, 0.9);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 36px 30px;
       text-align: center;
+      box-shadow: 0 18px 46px rgba(43, 53, 69, 0.08);
+      backdrop-filter: blur(8px);
     }
 
     .gate-card h1 {
-      font-size: 2rem;
-      margin-bottom: 8px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.6rem;
+      font-weight: 600;
+      color: var(--indigo);
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
     }
 
     .gate-card p {
+      font-size: 0.94rem;
       color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
 
     .gate-card input {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(28, 34, 48, 0.16);
-      background: var(--surface);
-      color: var(--text);
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.98rem;
       margin-bottom: 12px;
     }
 
     .gate-card input:focus {
       outline: none;
-      border-color: var(--blue-deep);
-      background: #ffffff;
+      border-color: var(--indigo);
     }
 
     .gate-btn {
       width: 100%;
       padding: 12px 16px;
       border: none;
-      border-radius: var(--radius-pill);
-      background: var(--text);
+      border-radius: var(--pill);
+      background: var(--indigo);
       color: #ffffff;
       font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: 700;
+      font-size: 0.94rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: background 0.18s ease, transform 0.18s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
     }
 
     .gate-btn:hover {
-      background: var(--blue-deep);
+      opacity: 0.92;
       transform: translateY(-1px);
     }
 
     .gate-error {
       margin-top: 12px;
-      color: var(--red-deep);
+      color: var(--danger);
       font-size: 0.88rem;
-      font-weight: 700;
+      font-weight: 600;
       min-height: 20px;
     }
 
+    /* Main Layout */
     .container {
-      max-width: 1120px;
+      max-width: 1060px;
       margin: 0 auto;
-      padding: 36px 20px 80px;
+      padding: 48px 22px 84px;
     }
 
-    /* Header */
     header {
       text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--blue-deep);
-      background: #eef2ff;
-      padding: 6px 14px;
-      border-radius: var(--radius-pill);
-      margin-bottom: 14px;
+      margin-bottom: 36px;
     }
 
     h1 {
-      font-size: clamp(2.2rem, 5vw, 3.6rem);
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      font-weight: 600;
+      color: var(--indigo);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
       margin-bottom: 10px;
     }
 
     .subtitle {
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: var(--muted);
-      max-width: 520px;
-      margin: 0 auto 18px;
+      max-width: 490px;
+      margin: 0 auto 20px;
     }
 
     .group-chat-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--whatsapp);
-      color: #ffffff;
+      background: var(--sage-deep);
+      color: #fcfaf6;
       text-decoration: none;
       padding: 11px 22px;
-      border-radius: var(--radius-pill);
-      font-size: 0.92rem;
-      font-weight: 700;
-      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.28);
-      transition: transform 0.18s ease, background 0.18s ease;
+      border-radius: var(--pill);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.2s ease;
     }
 
     .group-chat-btn:hover {
-      background: var(--whatsapp-dark);
-      transform: translateY(-2px);
+      background: var(--indigo);
+      transform: translateY(-1px);
     }
 
-    /* Filters Bar */
+    /* Minimal Filters Bar */
     .filters-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 14px;
-      background: var(--surface);
-      padding: 18px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-      margin-bottom: 28px;
+      background: rgba(252, 250, 246, 0.78);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 30px;
       align-items: end;
+      backdrop-filter: blur(6px);
     }
 
     .filter-group label {
       display: block;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       color: var(--muted);
       margin-bottom: 6px;
     }
 
     .filter-group select {
       width: 100%;
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(28, 34, 48, 0.14);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
       background: #ffffff;
-      color: var(--text);
+      color: var(--ink);
       font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
+      font-size: 0.9rem;
+      font-weight: 500;
       cursor: pointer;
     }
 
     .reset-btn {
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #ffffff;
-      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
       font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 700;
+      font-size: 0.88rem;
+      font-weight: 600;
       cursor: pointer;
       transition: background 0.18s ease;
     }
 
     .reset-btn:hover {
-      background: #eef2ff;
+      background: rgba(57, 85, 138, 0.08);
     }
 
-    /* 8 Event Cards Grid */
+    /* 5 Watercolor Category Cards */
     .event-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
       gap: 22px;
     }
 
     .event-card {
       position: relative;
-      border-radius: var(--radius-lg);
-      padding: 24px 22px 22px;
-      min-height: 300px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      padding: 28px 24px 24px;
+      min-height: 290px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      overflow: hidden;
       cursor: pointer;
-      box-shadow: var(--shadow);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+      overflow: hidden;
+      background-color: var(--card-base);
+      box-shadow: 0 12px 32px rgba(43, 53, 69, 0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
     .event-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 22px 48px rgba(28, 34, 48, 0.14);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 44px rgba(43, 53, 69, 0.11);
     }
 
-    /* Aura Gradient Themes */
-    .aura-1 {
-      background:
-        radial-gradient(circle at 20% 25%, #ff8a65 0%, transparent 58%),
-        radial-gradient(circle at 80% 70%, #9cb4f8 0%, transparent 60%),
-        radial-gradient(circle at 55% 95%, #ffd966 0%, transparent 55%),
-        #b8c5f8;
-      color: #ffffff;
+    /* Soft Watercolor Washes */
+    .wash-indigo {
+      background-image:
+        radial-gradient(ellipse at 18% 20%, rgba(77, 108, 168, 0.32), transparent 58%),
+        radial-gradient(ellipse at 85% 82%, rgba(185, 178, 216, 0.32), transparent 55%),
+        radial-gradient(ellipse at 60% 30%, rgba(252, 250, 246, 0.8), transparent 60%);
     }
 
-    .aura-2 {
-      background:
-        radial-gradient(circle at 75% 20%, #ffd966 0%, transparent 55%),
-        radial-gradient(circle at 25% 75%, #7dd8a8 0%, transparent 60%),
-        radial-gradient(circle at 85% 85%, #9cb4f8 0%, transparent 55%),
-        #e2f3ea;
-      color: #1c2230;
+    .wash-rose {
+      background-image:
+        radial-gradient(ellipse at 80% 18%, rgba(217, 155, 158, 0.36), transparent 56%),
+        radial-gradient(ellipse at 15% 80%, rgba(200, 150, 78, 0.24), transparent 55%),
+        radial-gradient(ellipse at 40% 40%, rgba(252, 250, 246, 0.78), transparent 62%);
     }
 
-    .aura-3 {
-      background: #ffffff;
-      color: #1c2230;
-      border: 1px solid var(--border);
-    }
-    .aura-3::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 14px;
-      background: linear-gradient(90deg, #ff8a65, #ffd966, #9cb4f8);
+    .wash-sage {
+      background-image:
+        radial-gradient(ellipse at 20% 78%, rgba(47, 87, 57, 0.28), transparent 58%),
+        radial-gradient(ellipse at 82% 22%, rgba(124, 158, 114, 0.3), transparent 56%),
+        radial-gradient(ellipse at 55% 15%, rgba(235, 224, 180, 0.32), transparent 50%);
     }
 
-    .aura-4 {
-      background:
-        radial-gradient(circle at 30% 30%, #ff7a59 0%, transparent 56%),
-        radial-gradient(circle at 75% 25%, #ffd966 0%, transparent 52%),
-        radial-gradient(circle at 60% 80%, #9cb4f8 0%, transparent 60%),
-        #c7d2fe;
-      color: #ffffff;
+    .wash-lavender {
+      background-image:
+        radial-gradient(ellipse at 22% 22%, rgba(185, 178, 216, 0.42), transparent 58%),
+        radial-gradient(ellipse at 82% 76%, rgba(217, 155, 158, 0.3), transparent 56%),
+        radial-gradient(ellipse at 70% 15%, rgba(252, 250, 246, 0.8), transparent 55%);
     }
 
-    .aura-5 {
-      background:
-        radial-gradient(circle at 25% 70%, #ff8a65 0%, transparent 55%),
-        radial-gradient(circle at 80% 30%, #ffd966 0%, transparent 58%),
-        radial-gradient(circle at 60% 90%, #7dd8a8 0%, transparent 55%),
-        #fff0d6;
-      color: #1c2230;
+    .wash-ochre {
+      background-image:
+        radial-gradient(ellipse at 78% 82%, rgba(200, 150, 78, 0.32), transparent 58%),
+        radial-gradient(ellipse at 18% 24%, rgba(92, 122, 91, 0.24), transparent 56%),
+        radial-gradient(ellipse at 50% 60%, rgba(252, 250, 246, 0.75), transparent 60%);
     }
 
-    .aura-6 {
-      background: #ffffff;
-      color: #1c2230;
-      border: 1px solid var(--border);
-    }
-    .aura-6::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 14px;
-      background: linear-gradient(90deg, #9cb4f8, #7dd8a8, #ff8a65);
-    }
-
-    .aura-7 {
-      background:
-        radial-gradient(circle at 75% 65%, #ff8a65 0%, transparent 55%),
-        radial-gradient(circle at 20% 25%, #7dd8a8 0%, transparent 58%),
-        radial-gradient(circle at 50% 10%, #9cb4f8 0%, transparent 55%),
-        #b8c9f5;
-      color: #ffffff;
-    }
-
-    .aura-8 {
-      background:
-        radial-gradient(circle at 20% 80%, #ffd966 0%, transparent 55%),
-        radial-gradient(circle at 80% 20%, #9cb4f8 0%, transparent 58%),
-        radial-gradient(circle at 50% 50%, #ff8a65 0%, transparent 50%),
-        #ffe4d6;
-      color: #1c2230;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .badge-num {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.8rem;
+    .card-num {
+      font-size: 0.76rem;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.6);
-      backdrop-filter: blur(8px);
-      color: #1c2230;
+      letter-spacing: 0.1em;
+      color: var(--indigo);
+      margin-bottom: 12px;
+      display: inline-block;
     }
 
     .card-title {
-      font-size: 1.42rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.18;
-      margin-bottom: 10px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.95rem;
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--ink);
+      margin-bottom: 12px;
     }
 
     .pills {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .pill {
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-size: 0.73rem;
+      font-weight: 600;
       padding: 4px 10px;
-      border-radius: var(--radius-pill);
+      border-radius: var(--pill);
       background: rgba(255, 255, 255, 0.72);
-      color: #1c2230;
-    }
-
-    .aura-3 .pill,
-    .aura-6 .pill {
-      background: #f2f4fa;
+      border: 1px solid rgba(43, 53, 69, 0.08);
+      color: var(--ink);
     }
 
     .card-notes {
-      font-size: 0.88rem;
-      line-height: 1.45;
-      opacity: 0.94;
-      margin-bottom: 18px;
+      font-size: 0.92rem;
+      color: #465061;
+      line-height: 1.5;
+      margin-bottom: 22px;
     }
 
     .rsvp-btn {
       align-self: flex-start;
-      background: rgba(28, 34, 48, 0.88);
-      color: #ffffff;
-      border: none;
-      border-radius: var(--radius-pill);
-      padding: 10px 18px;
+      background: transparent;
+      color: var(--indigo);
+      border: 1px solid rgba(57, 85, 138, 0.4);
+      border-radius: var(--pill);
+      padding: 9px 18px;
       font-family: inherit;
-      font-size: 0.86rem;
-      font-weight: 700;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: transform 0.18s ease, background 0.18s ease;
+      transition: background 0.18s ease, color 0.18s ease;
     }
 
-    .rsvp-btn:hover {
-      background: #1c2230;
-      transform: scale(1.03);
+    .event-card:hover .rsvp-btn {
+      background: var(--indigo);
+      color: #ffffff;
     }
 
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 48px 20px;
-      background: var(--surface);
-      border-radius: var(--radius-md);
+      padding: 44px 20px;
+      background: rgba(252, 250, 246, 0.75);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       color: var(--muted);
-      font-weight: 600;
     }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(28, 34, 48, 0.45);
-      backdrop-filter: blur(4px);
+      background: rgba(43, 53, 69, 0.36);
+      backdrop-filter: blur(5px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -455,22 +401,25 @@
     }
 
     .modal {
-      background: #ffffff;
-      border-radius: var(--radius-lg);
+      background: var(--card-base);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
       max-width: 440px;
       width: 100%;
-      padding: 28px;
-      box-shadow: 0 24px 60px rgba(28, 34, 48, 0.25);
+      padding: 30px;
+      box-shadow: 0 24px 60px rgba(43, 53, 69, 0.2);
     }
 
     .modal h2 {
-      font-size: 1.45rem;
-      font-weight: 800;
-      margin-bottom: 6px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--indigo);
+      margin-bottom: 4px;
     }
 
     .modal-sub {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--muted);
       margin-bottom: 18px;
     }
@@ -481,29 +430,28 @@
 
     .field label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.07em;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .field input {
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(28, 34, 48, 0.16);
-      background: var(--surface);
-      color: var(--text);
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
     .field input:focus {
       outline: none;
-      border-color: var(--blue-deep);
-      background: #ffffff;
+      border-color: var(--indigo);
     }
 
     .modal-actions {
@@ -517,30 +465,45 @@
       display: block;
       width: 100%;
       text-align: center;
-      text-decoration: none;
-      padding: 13px 16px;
-      border-radius: var(--radius-pill);
-      font-weight: 700;
-      font-size: 0.95rem;
+      padding: 12px 16px;
+      border-radius: var(--pill);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
       cursor: pointer;
       border: none;
-      font-family: inherit;
-      transition: transform 0.16s ease, background 0.16s ease;
+      transition: opacity 0.18s ease, transform 0.18s ease;
     }
 
-    .action-whatsapp {
+    .action-primary {
       background: var(--whatsapp);
       color: #ffffff;
     }
 
-    .action-whatsapp:hover {
+    .action-primary:hover {
       background: var(--whatsapp-dark);
       transform: translateY(-1px);
+    }
+
+    .action-secondary {
+      background: transparent;
+      color: var(--indigo);
+      border: 1px solid rgba(57, 85, 138, 0.35);
     }
 
     .action-close {
       background: transparent;
       color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .copy-note {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--sage-deep);
+      font-weight: 600;
+      min-height: 18px;
+      margin-top: 6px;
     }
   </style>
 </head>
@@ -548,9 +511,8 @@
   <!-- Password Gate -->
   <section class="gate-wrap" id="passwordGate" aria-label="Site password check">
     <div class="gate-card">
-      <span class="eyebrow">Friends Only</span>
       <h1>Let's Hang Out</h1>
-      <p>Enter the password.</p>
+      <p>Enter the password to view the menu.</p>
       <form id="passwordForm">
         <input
           id="passwordInput"
@@ -565,12 +527,12 @@
     </div>
   </section>
 
-  <!-- Main Site (Hidden until password matches) -->
+  <!-- Main Site -->
   <div class="container hidden" id="siteContent">
     <header>
       <h1>Let's Hang Out</h1>
       <p class="subtitle">
-        Filter by duration, date, or cost. Click any card to pick a location and time, then hit Count Me In to message me on WhatsApp.
+        Filter by duration, date, or cost. Click any card to suggest a location and time, then rally the group chat.
       </p>
       <a
         class="group-chat-btn"
@@ -615,17 +577,17 @@
         </select>
       </div>
 
-      <button class="reset-btn" id="resetBtn" type="button">Reset Filters</button>
+      <button class="reset-btn" id="resetBtn" type="button">Reset</button>
     </div>
 
     <main class="event-grid" id="eventGrid"></main>
   </div>
 
-  <!-- Count Me In Form Modal -->
+  <!-- Count Me In Modal -->
   <div class="modal-backdrop hidden" id="rsvpModal">
     <div class="modal">
       <h2 id="modalTitle">Count Me In</h2>
-      <p class="modal-sub">Add a few details and this will open WhatsApp with your message ready to send to Ann.</p>
+      <p class="modal-sub">Add a spot and time — we'll copy the message so you can paste it straight into the WhatsApp group chat.</p>
 
       <form id="rsvpForm">
         <div class="field">
@@ -635,145 +597,106 @@
 
         <div class="field">
           <label for="locationInput">Location</label>
-          <input id="locationInput" type="text" placeholder="e.g. Madison Park Starbucks" required />
+          <input id="locationInput" type="text" placeholder="e.g. Madison Park" required />
         </div>
 
         <div class="field">
           <label for="timeInput">Time</label>
-          <input id="timeInput" type="text" placeholder="e.g. Thursday at 7:00 AM" required />
+          <input id="timeInput" type="text" placeholder="e.g. Saturday at 10:00 AM" required />
         </div>
 
         <div class="modal-actions">
-          <button class="action-btn action-whatsapp" type="submit">Count Me In (Send on WhatsApp)</button>
+          <button class="action-btn action-primary" type="submit">Count Me In (Copy & Open Group Chat)</button>
+          <button class="action-btn action-secondary" id="directWaBtn" type="button">Message Ann Directly on WhatsApp</button>
           <button class="action-btn action-close" id="closeModalBtn" type="button">Cancel</button>
         </div>
+        <div class="copy-note" id="copyNote"></div>
       </form>
     </div>
   </div>
 
   <script>
     const SITE_PASSWORD = "password";
-
+    const GROUP_CHAT_URL = "https://chat.whatsapp.com/Gn2b9QTI5KyLh25PtYJ7Rb";
     const ANN_CONTACT = {
       name: "Ann",
       whatsappNumber: "13098385353"
     };
 
-    const EVENTS = [
+    const CATEGORIES = [
       {
         num: "01",
-        aura: "aura-1",
-        title: "Madison Park Run Club",
+        wash: "wash-indigo",
+        title: "Everyday Hangs",
         duration: "short",
-        durationLabel: "1 hr",
-        date: "weekday",
-        dateLabel: "Thursdays, 7:00 AM",
-        cost: "free",
-        costLabel: "Free",
-        defaultLocation: "Madison Park Starbucks",
-        defaultTime: "Thursday at 7:00 AM",
-        notes: "Meet at Madison Park Starbucks at 7:00 a.m. Casual pace, good conversation, and optional coffee after."
+        durationLabel: "1–3 hrs",
+        date: "flexible",
+        dateLabel: "Anytime",
+        cost: "low",
+        costLabel: "Free–$$",
+        defaultLocation: "Madison Park / Capitol Hill",
+        defaultTime: "This week",
+        notes: "Coffee, walks, meals, dinner, movies, catch-ups, and more."
       },
       {
         num: "02",
-        aura: "aura-2",
-        title: "Yoga at St. Mark's Cathedral",
+        wash: "wash-rose",
+        title: "Side Quests",
         duration: "short",
-        durationLabel: "1.5 hrs",
+        durationLabel: "1–2 hrs",
         date: "weekday",
-        dateLabel: "Mondays, 6:30 PM",
+        dateLabel: "Flexible / Weekdays",
         cost: "free",
-        costLabel: "Donation-based",
-        defaultLocation: "St. Mark's Cathedral (1245 10th Ave. E, Seattle)",
-        defaultTime: "Monday at 6:30 PM",
-        notes: "A gentle practice open to all. Doors open at 6:00 p.m. 1245 10th Ave. E, Seattle WA 98102 · 206-323-0300."
+        costLabel: "Free–$",
+        defaultLocation: "Seattle neighborhood stop",
+        defaultTime: "Afternoon this week",
+        notes: "Errands, giving blood, and pop-ups."
       },
       {
         num: "03",
-        aura: "aura-3",
-        title: "Longer Adventure",
+        wash: "wash-sage",
+        title: "Hiking and Outdoor Activities",
+        duration: "full",
+        durationLabel: "1 hr–Full day",
+        date: "weekday",
+        dateLabel: "Mon 6:30 PM · Thu 7 AM · Weekends",
+        cost: "free",
+        costLabel: "Free / Donation",
+        defaultLocation: "Madison Park Starbucks / St. Mark's Cathedral / Trailhead",
+        defaultTime: "Thursday 7:00 AM or Monday 6:30 PM",
+        notes: "Trails, hot springs, Madison Park Run Club (Thursdays, 7:00 AM), and Yoga at St. Mark's Cathedral (Mondays, 6:30 PM)."
+      },
+      {
+        num: "04",
+        wash: "wash-lavender",
+        title: "Out and About and Events",
+        duration: "half",
+        durationLabel: "2–4 hrs",
+        date: "weekend",
+        dateLabel: "Evenings & Weekends",
+        cost: "mid",
+        costLabel: "Free–$$",
+        defaultLocation: "Seattle (event venue)",
+        defaultTime: "This weekend",
+        notes: "Pottery, silks, breathwork workshops, plays, markets, art walks, museums, painting events, and rotating Seattle happenings."
+      },
+      {
+        num: "05",
+        wash: "wash-ochre",
+        title: "Longer Adventures",
         duration: "multi",
         durationLabel: "Multi-day",
         date: "weekend",
         dateLabel: "Weekends",
         cost: "high",
-        costLabel: "$100+",
-        defaultLocation: "Orcas Island / Scenic getaway",
+        costLabel: "$$$",
+        defaultLocation: "Orcas Island / Retreat",
         defaultTime: "A weekend soon",
-        notes: "Big getaways and retreats—think The Tide Run Adventures, Farm Luxe Retreats, Camp Craftaway, or Orcas Island."
-      },
-      {
-        num: "04",
-        aura: "aura-4",
-        title: "Movies",
-        duration: "half",
-        durationLabel: "2–3 hrs",
-        date: "flexible",
-        dateLabel: "Flexible",
-        cost: "low",
-        costLabel: "Free–$20",
-        defaultLocation: "Seattle indie theater or cozy night in",
-        defaultTime: "Evening this week",
-        notes: "Indie theater screenings or a cozy movie night in."
-      },
-      {
-        num: "05",
-        aura: "aura-5",
-        title: "Hiking",
-        duration: "full",
-        durationLabel: "Full day",
-        date: "weekend",
-        dateLabel: "Weekends",
-        cost: "free",
-        costLabel: "Free (Pass)",
-        defaultLocation: "Trailhead TBD (e.g. Gothic Basin / Artist Point)",
-        defaultTime: "Sunday morning",
-        notes: "Trails like Gothic Basin, Fremont Lookout, Artist Point, or Scenic Hot Springs."
-      },
-      {
-        num: "06",
-        aura: "aura-6",
-        title: "Events",
-        duration: "half",
-        durationLabel: "2–3 hrs",
-        date: "weekend",
-        dateLabel: "Rotating dates",
-        cost: "mid",
-        costLabel: "Free–$65",
-        defaultLocation: "Seattle (event location)",
-        defaultTime: "This weekend",
-        notes: "Plays like Peter Pan Goes Wrong, night markets, art walks, Winterfest, sip & sculpt, or Casorie breathwork."
-      },
-      {
-        num: "07",
-        aura: "aura-7",
-        title: "Dinner",
-        duration: "half",
-        durationLabel: "2 hrs",
-        date: "flexible",
-        dateLabel: "Evenings",
-        cost: "mid",
-        costLabel: "$30–$75",
-        defaultLocation: "Favorite Seattle spot",
-        defaultTime: "Evening at 7:00 PM",
-        notes: "Try a new Seattle spot together or gather a small group for family-style dinner."
-      },
-      {
-        num: "08",
-        aura: "aura-8",
-        title: "Coffee",
-        duration: "short",
-        durationLabel: "1 hr",
-        date: "flexible",
-        dateLabel: "Anytime",
-        cost: "low",
-        costLabel: "$6–$15",
-        defaultLocation: "Madison Park / Capitol Hill",
-        defaultTime: "Morning at 9:00 AM",
-        notes: "Grab a latte, catch up properly, and take a walk around the neighborhood."
+        notes: "Multi-day trips, retreats, and weekend getaways (like Orcas Island, The Tide Run Adventures, and Camp Craftaway)."
       }
     ];
 
+    // Password Gate
     const passwordGate = document.getElementById("passwordGate");
     const passwordForm = document.getElementById("passwordForm");
     const passwordInput = document.getElementById("passwordInput");
@@ -793,19 +716,23 @@
       }
     });
 
+    // Grid & Filters
     const eventGrid = document.getElementById("eventGrid");
     const durationFilter = document.getElementById("durationFilter");
     const dateFilter = document.getElementById("dateFilter");
     const costFilter = document.getElementById("costFilter");
     const resetBtn = document.getElementById("resetBtn");
 
+    // Modal
     const rsvpModal = document.getElementById("rsvpModal");
     const modalTitle = document.getElementById("modalTitle");
     const rsvpForm = document.getElementById("rsvpForm");
     const friendNameInput = document.getElementById("friendName");
     const locationInput = document.getElementById("locationInput");
     const timeInput = document.getElementById("timeInput");
+    const directWaBtn = document.getElementById("directWaBtn");
     const closeModalBtn = document.getElementById("closeModalBtn");
+    const copyNote = document.getElementById("copyNote");
 
     let activeEvent = null;
 
@@ -814,59 +741,81 @@
       const dt = dateFilter.value;
       const cs = costFilter.value;
 
-      const filtered = EVENTS.filter((ev) => {
-        if (dur !== "all" && ev.duration !== dur) return false;
-        if (dt !== "all" && ev.date !== dt) return false;
-        if (cs !== "all" && ev.cost !== cs) return false;
+      const filtered = CATEGORIES.filter((item) => {
+        if (dur !== "all" && item.duration !== dur) return false;
+        if (dt !== "all" && item.date !== dt) return false;
+        if (cs !== "all" && item.cost !== cs) return false;
         return true;
       });
 
       eventGrid.innerHTML = "";
 
       if (filtered.length === 0) {
-        eventGrid.innerHTML = `<div class="empty-state">No events match those filters — hit "Reset Filters" to see all 8!</div>`;
+        eventGrid.innerHTML = `<div class="empty-state">No matches for those filters — click Reset to see all 5 categories.</div>`;
         return;
       }
 
-      filtered.forEach((ev) => {
+      filtered.forEach((item) => {
         const card = document.createElement("article");
-        card.className = `event-card ${ev.aura}`;
+        card.className = `event-card ${item.wash}`;
         card.innerHTML = `
           <div>
-            <div class="card-top">
-              <span class="badge-num">${ev.num}</span>
-            </div>
-            <h2 class="card-title">${ev.title}</h2>
+            <span class="card-num">${item.num}</span>
+            <h2 class="card-title">${item.title}</h2>
             <div class="pills">
-              <span class="pill">${ev.durationLabel}</span>
-              <span class="pill">${ev.dateLabel}</span>
-              <span class="pill">${ev.costLabel}</span>
+              <span class="pill">${item.durationLabel}</span>
+              <span class="pill">${item.dateLabel}</span>
+              <span class="pill">${item.costLabel}</span>
             </div>
-            <p class="card-notes">${ev.notes}</p>
+            <p class="card-notes">${item.notes}</p>
           </div>
           <button class="rsvp-btn" type="button">Pick Location & Time</button>
         `;
-        card.addEventListener("click", () => openModal(ev));
+        card.addEventListener("click", () => openModal(item));
         eventGrid.appendChild(card);
       });
     }
 
-    function openModal(ev) {
-      activeEvent = ev;
-      modalTitle.textContent = ev.title;
-      locationInput.value = ev.defaultLocation || "";
-      timeInput.value = ev.defaultTime || "";
+    function openModal(item) {
+      activeEvent = item;
+      modalTitle.textContent = item.title;
+      locationInput.value = item.defaultLocation || "";
+      timeInput.value = item.defaultTime || "";
+      copyNote.textContent = "";
       rsvpModal.classList.remove("hidden");
       friendNameInput.focus();
     }
 
-    rsvpForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!activeEvent) return;
-
+    function buildGroupMessage() {
       const name = friendNameInput.value.trim();
       const location = locationInput.value.trim();
       const time = timeInput.value.trim();
+      return (
+        `Hey everyone! ${name} wants to do "${activeEvent.title}" — who's in?\n` +
+        `Location: ${location}\n` +
+        `Time: ${time}`
+      );
+    }
+
+    rsvpForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!activeEvent) return;
+
+      const message = buildGroupMessage();
+      try {
+        await navigator.clipboard.writeText(message);
+        copyNote.textContent = "Message copied! Paste it into the group chat.";
+      } catch {
+        copyNote.textContent = "Opening group chat — share your idea there!";
+      }
+      window.open(GROUP_CHAT_URL, "_blank", "noopener,noreferrer");
+    });
+
+    directWaBtn.addEventListener("click", () => {
+      if (!activeEvent) return;
+      const name = friendNameInput.value.trim() || "A friend";
+      const location = locationInput.value.trim() || activeEvent.defaultLocation;
+      const time = timeInput.value.trim() || activeEvent.defaultTime;
 
       const message =
         `Hey ${ANN_CONTACT.name}! ${name} wants to do "${activeEvent.title}" with you.\n` +
@@ -875,7 +824,6 @@
 
       const waUrl = `https://wa.me/${ANN_CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
-      rsvpModal.classList.add("hidden");
     });
 
     [durationFilter, dateFilter, costFilter].forEach((el) =>
