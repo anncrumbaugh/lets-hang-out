@@ -3,30 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Let's Hang Out</title>
+  <title>Let's hang out</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
   <style>
     :root {
-      --paper: #f7f4ee;
-      --card-base: #fcfaf6;
-      --ink: #2b3545;
-      --indigo: #39558a;
-      --muted: #667080;
-      --line: rgba(43, 53, 69, 0.12);
-      --sage: #5c7a5b;
-      --sage-deep: #2f5739;
-      --ochre: #c8964e;
-      --rose: #d99b9e;
-      --lavender: #b9b2d8;
-      --whatsapp: #2f6f4e;
-      --whatsapp-dark: #23553b;
-      --danger: #9e3f3a;
-      --radius: 22px;
+      --paper: #faf8f5;
+      --surface: #ffffff;
+      --ink: #181a20;
+      --muted: #5f6574;
+      --line: rgba(24, 26, 32, 0.12);
+      --whatsapp: #1e6b4b;
+      --whatsapp-hover: #155238;
+      --danger: #b83b3b;
+      --radius: 26px;
       --pill: 999px;
     }
 
@@ -37,33 +31,17 @@
     }
 
     body {
-      font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
       background-color: var(--paper);
       color: var(--ink);
-      line-height: 1.55;
+      line-height: 1.5;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
-      position: relative;
-      /* Subtle watercolor paper + linen weave texture */
       background-image:
-        radial-gradient(ellipse at 12% 10%, rgba(185, 178, 216, 0.24), transparent 46%),
-        radial-gradient(ellipse at 88% 18%, rgba(217, 155, 158, 0.18), transparent 44%),
-        radial-gradient(ellipse at 78% 88%, rgba(92, 122, 91, 0.16), transparent 48%),
-        radial-gradient(ellipse at 18% 85%, rgba(200, 150, 78, 0.14), transparent 45%),
-        repeating-linear-gradient(
-          0deg,
-          rgba(43, 53, 69, 0.015) 0px,
-          rgba(43, 53, 69, 0.015) 1px,
-          transparent 1px,
-          transparent 4px
-        ),
-        repeating-linear-gradient(
-          90deg,
-          rgba(43, 53, 69, 0.015) 0px,
-          rgba(43, 53, 69, 0.015) 1px,
-          transparent 1px,
-          transparent 4px
-        );
+        radial-gradient(ellipse at 8% 8%, rgba(214, 224, 255, 0.55), transparent 45%),
+        radial-gradient(ellipse at 92% 14%, rgba(255, 214, 222, 0.5), transparent 44%),
+        radial-gradient(ellipse at 82% 90%, rgba(212, 238, 223, 0.5), transparent 48%),
+        radial-gradient(ellipse at 16% 88%, rgba(255, 236, 194, 0.52), transparent 46%);
     }
 
     .hidden {
@@ -81,46 +59,39 @@
 
     .gate-card {
       width: 100%;
-      max-width: 390px;
-      background: rgba(252, 250, 246, 0.9);
+      max-width: 380px;
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 36px 30px;
+      padding: 34px 28px;
       text-align: center;
-      box-shadow: 0 18px 46px rgba(43, 53, 69, 0.08);
-      backdrop-filter: blur(8px);
+      box-shadow: 0 20px 50px rgba(24, 26, 32, 0.08);
+      backdrop-filter: blur(10px);
     }
 
     .gate-card h1 {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 2.6rem;
-      font-weight: 600;
-      color: var(--indigo);
-      letter-spacing: -0.01em;
-      margin-bottom: 6px;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
     }
 
     .gate-card p {
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       color: var(--muted);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .gate-card input {
       width: 100%;
       padding: 12px 14px;
-      border-radius: 12px;
+      border-radius: 14px;
       border: 1px solid var(--line);
-      background: #ffffff;
+      background: var(--paper);
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       margin-bottom: 12px;
-    }
-
-    .gate-card input:focus {
-      outline: none;
-      border-color: var(--indigo);
     }
 
     .gate-btn {
@@ -128,88 +99,77 @@
       padding: 12px 16px;
       border: none;
       border-radius: var(--pill);
-      background: var(--indigo);
+      background: var(--ink);
       color: #ffffff;
       font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 600;
+      font-size: 0.92rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-    }
-
-    .gate-btn:hover {
-      opacity: 0.92;
-      transform: translateY(-1px);
     }
 
     .gate-error {
       margin-top: 12px;
       color: var(--danger);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       min-height: 20px;
     }
 
     /* Main Layout */
     .container {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 48px 22px 84px;
+      padding: 44px 20px 84px;
     }
 
     header {
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 28px;
     }
 
-    h1 {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(2.8rem, 6vw, 4.2rem);
-      font-weight: 600;
-      color: var(--indigo);
-      letter-spacing: -0.02em;
+    .banner-title {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
       line-height: 1.05;
-      margin-bottom: 10px;
+      color: var(--ink);
+      margin-bottom: 18px;
     }
 
-    .subtitle {
-      font-size: 1rem;
-      color: var(--muted);
-      max-width: 490px;
-      margin: 0 auto 20px;
-    }
-
-    .group-chat-btn {
+    .surprise-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: var(--sage-deep);
-      color: #fcfaf6;
-      text-decoration: none;
-      padding: 11px 22px;
+      background: var(--ink);
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
       border-radius: var(--pill);
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: background 0.2s ease, transform 0.2s ease;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(24, 26, 32, 0.14);
+      transition: transform 0.18s ease, background 0.18s ease;
     }
 
-    .group-chat-btn:hover {
-      background: var(--indigo);
-      transform: translateY(-1px);
+    .surprise-btn:hover {
+      background: #2f3545;
+      transform: translateY(-2px);
     }
 
-    /* Minimal Filters Bar */
+    /* Filters Bar (Date/Day & Cost only) */
     .filters-bar {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
       gap: 14px;
-      background: rgba(252, 250, 246, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       border: 1px solid var(--line);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 16px 18px;
-      margin-bottom: 30px;
+      margin-bottom: 28px;
       align-items: end;
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
     }
 
     .filter-group label {
@@ -224,114 +184,120 @@
 
     .filter-group select {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 10px 13px;
+      border-radius: 12px;
       border: 1px solid var(--line);
       background: #ffffff;
       color: var(--ink);
       font-family: inherit;
       font-size: 0.9rem;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
     }
 
     .reset-btn {
-      padding: 10px 14px;
-      border-radius: 10px;
+      padding: 10px 16px;
+      border-radius: 12px;
       border: 1px solid var(--line);
-      background: transparent;
+      background: var(--paper);
       color: var(--ink);
       font-family: inherit;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      transition: background 0.18s ease;
     }
 
     .reset-btn:hover {
-      background: rgba(57, 85, 138, 0.08);
+      background: #efeae2;
     }
 
-    /* 5 Watercolor Category Cards */
+    /* 5 Distinct Watercolor Cards */
     .event-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 20px;
     }
 
     .event-card {
       position: relative;
       border-radius: var(--radius);
-      border: 1px solid var(--line);
-      padding: 28px 24px 24px;
-      min-height: 290px;
+      border: 1px solid rgba(24, 26, 32, 0.1);
+      padding: 26px 24px 24px;
+      min-height: 295px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
       overflow: hidden;
-      background-color: var(--card-base);
-      box-shadow: 0 12px 32px rgba(43, 53, 69, 0.06);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 14px 34px rgba(24, 26, 32, 0.07);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
     .event-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 44px rgba(43, 53, 69, 0.11);
+      transform: translateY(-5px);
+      box-shadow: 0 22px 46px rgba(24, 26, 32, 0.13);
     }
 
-    /* Soft Watercolor Washes */
-    .wash-indigo {
-      background-image:
-        radial-gradient(ellipse at 18% 20%, rgba(77, 108, 168, 0.32), transparent 58%),
-        radial-gradient(ellipse at 85% 82%, rgba(185, 178, 216, 0.32), transparent 55%),
-        radial-gradient(ellipse at 60% 30%, rgba(252, 250, 246, 0.8), transparent 60%);
+    /* Each card has its own distinct watercolor wash */
+    .card-butter {
+      background:
+        radial-gradient(circle at 18% 18%, #ffe58f 0%, transparent 58%),
+        radial-gradient(circle at 86% 84%, #ffd1a9 0%, transparent 56%),
+        #fff9e8;
     }
 
-    .wash-rose {
-      background-image:
-        radial-gradient(ellipse at 80% 18%, rgba(217, 155, 158, 0.36), transparent 56%),
-        radial-gradient(ellipse at 15% 80%, rgba(200, 150, 78, 0.24), transparent 55%),
-        radial-gradient(ellipse at 40% 40%, rgba(252, 250, 246, 0.78), transparent 62%);
+    .card-cobalt {
+      background:
+        radial-gradient(circle at 82% 20%, #9cb8ff 0%, transparent 58%),
+        radial-gradient(circle at 18% 85%, #d6e2ff 0%, transparent 58%),
+        #eef3ff;
     }
 
-    .wash-sage {
-      background-image:
-        radial-gradient(ellipse at 20% 78%, rgba(47, 87, 57, 0.28), transparent 58%),
-        radial-gradient(ellipse at 82% 22%, rgba(124, 158, 114, 0.3), transparent 56%),
-        radial-gradient(ellipse at 55% 15%, rgba(235, 224, 180, 0.32), transparent 50%);
+    .card-rose {
+      background:
+        radial-gradient(circle at 20% 80%, #ffbfd0 0%, transparent 58%),
+        radial-gradient(circle at 84% 20%, #ffe0d6 0%, transparent 56%),
+        #fff1f4;
     }
 
-    .wash-lavender {
-      background-image:
-        radial-gradient(ellipse at 22% 22%, rgba(185, 178, 216, 0.42), transparent 58%),
-        radial-gradient(ellipse at 82% 76%, rgba(217, 155, 158, 0.3), transparent 56%),
-        radial-gradient(ellipse at 70% 15%, rgba(252, 250, 246, 0.8), transparent 55%);
+    .card-matcha {
+      background:
+        radial-gradient(circle at 80% 82%, #9ad9b8 0%, transparent 58%),
+        radial-gradient(circle at 18% 20%, #d8f2e4 0%, transparent 58%),
+        #effaf3;
     }
 
-    .wash-ochre {
-      background-image:
-        radial-gradient(ellipse at 78% 82%, rgba(200, 150, 78, 0.32), transparent 58%),
-        radial-gradient(ellipse at 18% 24%, rgba(92, 122, 91, 0.24), transparent 56%),
-        radial-gradient(ellipse at 50% 60%, rgba(252, 250, 246, 0.75), transparent 60%);
+    .card-lilac {
+      background:
+        radial-gradient(circle at 24% 22%, #cbbcf8 0%, transparent 58%),
+        radial-gradient(circle at 84% 82%, #f0d7ff 0%, transparent 56%),
+        #f6f1ff;
     }
 
-    .card-num {
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--indigo);
-      margin-bottom: 12px;
-      display: inline-block;
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .card-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 5px 11px;
+      border-radius: var(--pill);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(24, 26, 32, 0.08);
     }
 
     .card-title {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.95rem;
-      font-weight: 600;
-      line-height: 1.12;
-      color: var(--ink);
-      margin-bottom: 12px;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 10px;
     }
 
     .pills {
@@ -342,56 +308,49 @@
     }
 
     .pill {
-      font-size: 0.73rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 700;
       padding: 4px 10px;
       border-radius: var(--pill);
       background: rgba(255, 255, 255, 0.72);
-      border: 1px solid rgba(43, 53, 69, 0.08);
-      color: var(--ink);
+      border: 1px solid rgba(24, 26, 32, 0.08);
     }
 
     .card-notes {
       font-size: 0.92rem;
-      color: #465061;
-      line-height: 1.5;
-      margin-bottom: 22px;
+      color: #2f3442;
+      margin-bottom: 20px;
     }
 
-    .rsvp-btn {
+    .count-btn {
       align-self: flex-start;
-      background: transparent;
-      color: var(--indigo);
-      border: 1px solid rgba(57, 85, 138, 0.4);
-      border-radius: var(--pill);
-      padding: 9px 18px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-
-    .event-card:hover .rsvp-btn {
-      background: var(--indigo);
+      background: var(--ink);
       color: #ffffff;
+      border: none;
+      border-radius: var(--pill);
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
       padding: 44px 20px;
-      background: rgba(252, 250, 246, 0.75);
+      background: rgba(255, 255, 255, 0.8);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       color: var(--muted);
+      font-weight: 600;
     }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(43, 53, 69, 0.36);
+      background: rgba(24, 26, 32, 0.42);
       backdrop-filter: blur(5px);
       display: flex;
       align-items: center;
@@ -401,27 +360,44 @@
     }
 
     .modal {
-      background: var(--card-base);
+      background: #ffffff;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      max-width: 440px;
+      max-width: 460px;
       width: 100%;
-      padding: 30px;
-      box-shadow: 0 24px 60px rgba(43, 53, 69, 0.2);
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(24, 26, 32, 0.22);
+      max-height: 92vh;
+      overflow-y: auto;
     }
 
     .modal h2 {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.9rem;
-      font-weight: 600;
-      color: var(--indigo);
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: 8px;
+    }
+
+    .overview-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .overview-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
       margin-bottom: 4px;
     }
 
-    .modal-sub {
+    .overview-text {
       font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 18px;
+      color: var(--ink);
     }
 
     .field {
@@ -430,49 +406,41 @@
 
     .field label {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--muted);
-      margin-bottom: 5px;
+      margin-bottom: 6px;
     }
 
     .field input {
       width: 100%;
       padding: 11px 13px;
-      border-radius: 10px;
+      border-radius: 12px;
       border: 1px solid var(--line);
-      background: #ffffff;
+      background: var(--paper);
       color: var(--ink);
       font-family: inherit;
-      font-size: 0.94rem;
-    }
-
-    .field input:focus {
-      outline: none;
-      border-color: var(--indigo);
+      font-size: 0.95rem;
     }
 
     .modal-actions {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-top: 20px;
+      margin-top: 18px;
     }
 
     .action-btn {
-      display: block;
       width: 100%;
-      text-align: center;
-      padding: 12px 16px;
+      padding: 13px 16px;
       border-radius: var(--pill);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
       border: none;
-      transition: opacity 0.18s ease, transform 0.18s ease;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .action-primary {
@@ -481,38 +449,30 @@
     }
 
     .action-primary:hover {
-      background: var(--whatsapp-dark);
-      transform: translateY(-1px);
-    }
-
-    .action-secondary {
-      background: transparent;
-      color: var(--indigo);
-      border: 1px solid rgba(57, 85, 138, 0.35);
+      background: var(--whatsapp-hover);
     }
 
     .action-close {
       background: transparent;
       color: var(--muted);
-      font-size: 0.88rem;
     }
 
-    .copy-note {
+    .status-msg {
       text-align: center;
-      font-size: 0.82rem;
-      color: var(--sage-deep);
-      font-weight: 600;
-      min-height: 18px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--whatsapp);
+      min-height: 20px;
       margin-top: 6px;
     }
   </style>
 </head>
 <body>
   <!-- Password Gate -->
-  <section class="gate-wrap" id="passwordGate" aria-label="Site password check">
+  <section class="gate-wrap" id="passwordGate" aria-label="Password check">
     <div class="gate-card">
-      <h1>Let's Hang Out</h1>
-      <p>Enter the password to view the menu.</p>
+      <h1>Let's hang out</h1>
+      <p>Enter the password to unlock the menu.</p>
       <form id="passwordForm">
         <input
           id="passwordInput"
@@ -530,32 +490,11 @@
   <!-- Main Site -->
   <div class="container hidden" id="siteContent">
     <header>
-      <h1>Let's Hang Out</h1>
-      <p class="subtitle">
-        Filter by duration, date, or cost. Click any card to suggest a location and time, then rally the group chat.
-      </p>
-      <a
-        class="group-chat-btn"
-        href="https://chat.whatsapp.com/Gn2b9QTI5KyLh25PtYJ7Rb"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        Join the Group Chat
-      </a>
+      <h1 class="banner-title">Let's hang out</h1>
+      <button class="surprise-btn" id="surpriseBtn" type="button">Surprise me</button>
     </header>
 
     <div class="filters-bar">
-      <div class="filter-group">
-        <label for="durationFilter">Duration</label>
-        <select id="durationFilter">
-          <option value="all">Any duration</option>
-          <option value="short">Quick (1–2 hrs)</option>
-          <option value="half">Half day (2–5 hrs)</option>
-          <option value="full">Full day</option>
-          <option value="multi">Multi-day</option>
-        </select>
-      </div>
-
       <div class="filter-group">
         <label for="dateFilter">Date / Day</label>
         <select id="dateFilter">
@@ -571,128 +510,49 @@
         <select id="costFilter">
           <option value="all">Any cost</option>
           <option value="free">Free / Donation</option>
-          <option value="low">$ (Under $30)</option>
-          <option value="mid">$$ ($30–$100)</option>
-          <option value="high">$$$ ($100+)</option>
-        </select>
-      </div>
-
-      <button class="reset-btn" id="resetBtn" type="button">Reset</button>
-    </div>
-
-    <main class="event-grid" id="eventGrid"></main>
-  </div>
-
-  <!-- Count Me In Modal -->
-  <div class="modal-backdrop hidden" id="rsvpModal">
-    <div class="modal">
-      <h2 id="modalTitle">Count Me In</h2>
-      <p class="modal-sub">Add a spot and time — we'll copy the message so you can paste it straight into the WhatsApp group chat.</p>
-
-      <form id="rsvpForm">
-        <div class="field">
-          <label for="friendName">Your Name</label>
-          <input id="friendName" type="text" placeholder="e.g. Sarah" required />
-        </div>
-
-        <div class="field">
-          <label for="locationInput">Location</label>
-          <input id="locationInput" type="text" placeholder="e.g. Madison Park" required />
-        </div>
-
-        <div class="field">
-          <label for="timeInput">Time</label>
-          <input id="timeInput" type="text" placeholder="e.g. Saturday at 10:00 AM" required />
-        </div>
-
-        <div class="modal-actions">
-          <button class="action-btn action-primary" type="submit">Count Me In (Copy & Open Group Chat)</button>
-          <button class="action-btn action-secondary" id="directWaBtn" type="button">Message Ann Directly on WhatsApp</button>
-          <button class="action-btn action-close" id="closeModalBtn" type="button">Cancel</button>
-        </div>
-        <div class="copy-note" id="copyNote"></div>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    const SITE_PASSWORD = "password";
-    const GROUP_CHAT_URL = "https://chat.whatsapp.com/Gn2b9QTI5KyLh25PtYJ7Rb";
-    const ANN_CONTACT = {
-      name: "Ann",
-      whatsappNumber: "13098385353"
-    };
-
-    const CATEGORIES = [
-      {
-        num: "01",
-        wash: "wash-indigo",
-        title: "Everyday Hangs",
-        duration: "short",
-        durationLabel: "1–3 hrs",
-        date: "flexible",
-        dateLabel: "Anytime",
-        cost: "low",
-        costLabel: "Free–$$",
-        defaultLocation: "Madison Park / Capitol Hill",
-        defaultTime: "This week",
-        notes: "Coffee, walks, meals, dinner, movies, catch-ups, and more."
+          <option value="low">$ (Under $30)</option> <option value="mid">$$ ($30–$100)</option> <option value="high">$$$ ($100+)</option> </select> </div>        <button class="reset-btn" id="resetBtn" type="button">Reset</button> </div>      <main class="event-grid" id="eventGrid"></main> </div>    <!-- Count Me In Modal --> <div class="modal-backdrop hidden" id="rsvpModal"> <div class="modal"> <h2 id="modalTitle">Count me in</h2>        <div class="overview-box"> <div class="overview-label">Overview</div> <div class="overview-text" id="modalOverview"></div> </div>        <form id="rsvpForm"> <div class="field"> <label for="friendName">Name</label> <input id="friendName" type="text" placeholder="Your name" required /> </div>          <div class="field"> <label for="whenDate">When (Date)</label> <input id="whenDate" type="date" required /> </div>          <div class="field"> <label for="whereTime">Where (Time)</label> <input id="whereTime" type="time" required /> </div>          <div class="modal-actions"> <button class="action-btn action-primary" type="submit">Count me in</button> <button class="action-btn action-close" id="closeModalBtn" type="button">Cancel</button> </div> <div class="status-msg" id="statusMsg"></div> </form> </div> </div>    <script> const SITE_PASSWORD = "password"; const GROUP_CHAT_URL = "https://chat.whatsapp.com/Gn2b9QTI5KyLh25PtYJ7Rb";      const CATEGORIES = [ { id: "everyday", tag: "01 · Butter", wash: "card-butter", title: "Everyday Hangs", date: "flexible", dateLabel: "Anytime", cost: "low", costLabel: "Free–$$",
+        defaultDate: "2026-12-23",
+        defaultTime: "18:30",
+        overview: "Coffee, walks, meals, dinner, movies, catch-ups and more."
       },
       {
-        num: "02",
-        wash: "wash-rose",
+        id: "side-quests",
+        tag: "02 · Cobalt",
+        wash: "card-cobalt",
         title: "Side Quests",
-        duration: "short",
-        durationLabel: "1–2 hrs",
         date: "weekday",
-        dateLabel: "Flexible / Weekdays",
+        dateLabel: "Weekdays / Flexible",
         cost: "free",
         costLabel: "Free–$",
-        defaultLocation: "Seattle neighborhood stop",
-        defaultTime: "Afternoon this week",
-        notes: "Errands, giving blood, and pop-ups."
+        defaultDate: "2026-12-22",
+        defaultTime: "14:00",
+        overview: "Errands, giving blood, and pop-ups."
       },
       {
-        num: "03",
-        wash: "wash-sage",
+        id: "outdoors",
+        tag: "03 · Rose",
+        wash: "card-rose",
         title: "Hiking and Outdoor Activities",
-        duration: "full",
-        durationLabel: "1 hr–Full day",
         date: "weekday",
-        dateLabel: "Mon 6:30 PM · Thu 7 AM · Weekends",
+        dateLabel: "Mon 6:30 PM · Thu 7 AM",
         cost: "free",
         costLabel: "Free / Donation",
-        defaultLocation: "Madison Park Starbucks / St. Mark's Cathedral / Trailhead",
-        defaultTime: "Thursday 7:00 AM or Monday 6:30 PM",
-        notes: "Trails, hot springs, Madison Park Run Club (Thursdays, 7:00 AM), and Yoga at St. Mark's Cathedral (Mondays, 6:30 PM)."
+        defaultDate: "2026-12-24",
+        defaultTime: "07:00",
+        overview: "Trails, hot springs, Madison Park Run Club (Thursdays, 7:00 AM), and Yoga at St. Mark's Cathedral (Mondays, 6:30 PM)."
       },
       {
-        num: "04",
-        wash: "wash-lavender",
+        id: "events",
+        tag: "04 · Matcha",
+        wash: "card-matcha",
         title: "Out and About and Events",
-        duration: "half",
-        durationLabel: "2–4 hrs",
         date: "weekend",
         dateLabel: "Evenings & Weekends",
         cost: "mid",
-        costLabel: "Free–$$",
-        defaultLocation: "Seattle (event venue)",
-        defaultTime: "This weekend",
-        notes: "Pottery, silks, breathwork workshops, plays, markets, art walks, museums, painting events, and rotating Seattle happenings."
-      },
-      {
-        num: "05",
-        wash: "wash-ochre",
-        title: "Longer Adventures",
-        duration: "multi",
-        durationLabel: "Multi-day",
-        date: "weekend",
-        dateLabel: "Weekends",
-        cost: "high",
-        costLabel: "$$$",
-        defaultLocation: "Orcas Island / Retreat",
-        defaultTime: "A weekend soon",
-        notes: "Multi-day trips, retreats, and weekend getaways (like Orcas Island, The Tide Run Adventures, and Camp Craftaway)."
+        costLabel: "Free–$$", defaultDate: "2026-12-26", defaultTime: "19:00", overview: "Pottery, silks, breathwork workshops, plays, markets, art walks, museums, painting events, and rotating Seattle happenings." }, { id: "longer", tag: "05 · Lilac", wash: "card-lilac", title: "Longer Adventures", date: "weekend", dateLabel: "Weekends", cost: "high", costLabel: "$$$",
+        defaultDate: "2027-01-16",
+        defaultTime: "09:00",
+        overview: "Multi-day trips, retreats, and weekend getaways (like Orcas Island, The Tide Run Adventures, and Camp Craftaway)."
       }
     ];
 
@@ -716,133 +576,76 @@
       }
     });
 
-    // Grid & Filters
-    const eventGrid = document.getElementById("eventGrid");
-    const durationFilter = document.getElementById("durationFilter");
+    // Filters & Grid
     const dateFilter = document.getElementById("dateFilter");
     const costFilter = document.getElementById("costFilter");
     const resetBtn = document.getElementById("resetBtn");
+    const surpriseBtn = document.getElementById("surpriseBtn");
+    const eventGrid = document.getElementById("eventGrid");
 
     // Modal
     const rsvpModal = document.getElementById("rsvpModal");
     const modalTitle = document.getElementById("modalTitle");
+    const modalOverview = document.getElementById("modalOverview");
     const rsvpForm = document.getElementById("rsvpForm");
     const friendNameInput = document.getElementById("friendName");
-    const locationInput = document.getElementById("locationInput");
-    const timeInput = document.getElementById("timeInput");
-    const directWaBtn = document.getElementById("directWaBtn");
+    const whenDateInput = document.getElementById("whenDate");
+    const whereTimeInput = document.getElementById("whereTime");
     const closeModalBtn = document.getElementById("closeModalBtn");
-    const copyNote = document.getElementById("copyNote");
+    const statusMsg = document.getElementById("statusMsg");
 
-    let activeEvent = null;
+    let activeCategory = null;
 
-    function renderEvents() {
-      const dur = durationFilter.value;
+    function renderCategories() {
       const dt = dateFilter.value;
       const cs = costFilter.value;
 
-      const filtered = CATEGORIES.filter((item) => {
-        if (dur !== "all" && item.duration !== dur) return false;
-        if (dt !== "all" && item.date !== dt) return false;
-        if (cs !== "all" && item.cost !== cs) return false;
+      const filtered = CATEGORIES.filter((cat) => {
+        if (dt !== "all" && cat.date !== dt) return false;
+        if (cs !== "all" && cat.cost !== cs) return false;
         return true;
       });
 
       eventGrid.innerHTML = "";
 
       if (filtered.length === 0) {
-        eventGrid.innerHTML = `<div class="empty-state">No matches for those filters — click Reset to see all 5 categories.</div>`;
+        eventGrid.innerHTML = `<div class="empty-state">No matches for those filters — hit Reset to see all 5.</div>`;
         return;
       }
 
-      filtered.forEach((item) => {
+      filtered.forEach((cat) => {
         const card = document.createElement("article");
-        card.className = `event-card ${item.wash}`;
+        card.className = `event-card ${cat.wash}`;
         card.innerHTML = `
           <div>
-            <span class="card-num">${item.num}</span>
-            <h2 class="card-title">${item.title}</h2>
-            <div class="pills">
-              <span class="pill">${item.durationLabel}</span>
-              <span class="pill">${item.dateLabel}</span>
-              <span class="pill">${item.costLabel}</span>
+            <div class="card-top">
+              <span class="card-tag">${cat.tag}</span>
             </div>
-            <p class="card-notes">${item.notes}</p>
+            <h2 class="card-title">${cat.title}</h2>
+            <div class="pills">
+              <span class="pill">${cat.dateLabel}</span>
+              <span class="pill">${cat.costLabel}</span>
+            </div>
+            <p class="card-notes">${cat.overview}</p>
           </div>
-          <button class="rsvp-btn" type="button">Pick Location & Time</button>
+          <button class="count-btn" type="button">Count me in</button>
         `;
-        card.addEventListener("click", () => openModal(item));
+        card.addEventListener("click", () => openModal(cat));
         eventGrid.appendChild(card);
       });
     }
 
-    function openModal(item) {
-      activeEvent = item;
-      modalTitle.textContent = item.title;
-      locationInput.value = item.defaultLocation || "";
-      timeInput.value = item.defaultTime || "";
-      copyNote.textContent = "";
+    function openModal(cat) {
+      activeCategory = cat;
+      modalTitle.textContent = cat.title;
+      modalOverview.textContent = cat.overview;
+      whenDateInput.value = cat.defaultDate || "";
+      whereTimeInput.value = cat.defaultTime || "";
+      statusMsg.textContent = "";
       rsvpModal.classList.remove("hidden");
       friendNameInput.focus();
     }
 
-    function buildGroupMessage() {
-      const name = friendNameInput.value.trim();
-      const location = locationInput.value.trim();
-      const time = timeInput.value.trim();
-      return (
-        `Hey everyone! ${name} wants to do "${activeEvent.title}" — who's in?\n` +
-        `Location: ${location}\n` +
-        `Time: ${time}`
-      );
-    }
-
-    rsvpForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!activeEvent) return;
-
-      const message = buildGroupMessage();
-      try {
-        await navigator.clipboard.writeText(message);
-        copyNote.textContent = "Message copied! Paste it into the group chat.";
-      } catch {
-        copyNote.textContent = "Opening group chat — share your idea there!";
-      }
-      window.open(GROUP_CHAT_URL, "_blank", "noopener,noreferrer");
-    });
-
-    directWaBtn.addEventListener("click", () => {
-      if (!activeEvent) return;
-      const name = friendNameInput.value.trim() || "A friend";
-      const location = locationInput.value.trim() || activeEvent.defaultLocation;
-      const time = timeInput.value.trim() || activeEvent.defaultTime;
-
-      const message =
-        `Hey ${ANN_CONTACT.name}! ${name} wants to do "${activeEvent.title}" with you.\n` +
-        `Location: ${location}\n` +
-        `Time: ${time}`;
-
-      const waUrl = `https://wa.me/${ANN_CONTACT.whatsappNumber}?text=${encodeURIComponent(message)}`;
-      window.open(waUrl, "_blank", "noopener,noreferrer");
-    });
-
-    [durationFilter, dateFilter, costFilter].forEach((el) =>
-      el.addEventListener("change", renderEvents)
-    );
-
-    resetBtn.addEventListener("click", () => {
-      durationFilter.value = "all";
-      dateFilter.value = "all";
-      costFilter.value = "all";
-      renderEvents();
-    });
-
-    closeModalBtn.addEventListener("click", () => rsvpModal.classList.add("hidden"));
-    rsvpModal.addEventListener("click", (e) => {
-      if (e.target === rsvpModal) rsvpModal.classList.add("hidden");
-    });
-
-    renderEvents();
-  </script>
-</body>
-</html>
+    surpriseBtn.addEventListener("click", () => {
+      const pick = CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)];
+      openModal(pick);
