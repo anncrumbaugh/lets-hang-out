@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -545,6 +546,11 @@
 
       <form class="form-stack" id="hangoutForm">
         <div class="field">
+          <label for="inputName">Your Name</label>
+          <input id="inputName" name="name" type="text" placeholder="Who's reaching out?" required />
+        </div>
+
+        <div class="field">
           <label for="inputActivity">What</label>
           <select id="inputActivity" name="activity" required></select>
         </div>
@@ -682,6 +688,7 @@
     const modalBackdrop = document.getElementById("modalBackdrop");
     const modalClose = document.getElementById("modalClose");
     const modalTitle = document.getElementById("modalTitle");
+    const inputName = document.getElementById("inputName");
     const inputActivity = document.getElementById("inputActivity");
     const inputDate = document.getElementById("inputDate");
     const inputTime = document.getElementById("inputTime");
@@ -806,7 +813,7 @@
       }
 
       modalBackdrop.classList.add("open");
-      inputActivity.focus();
+      inputName.focus();
     }
 
     function closeModal() {
@@ -852,22 +859,22 @@
 
     hangoutForm.addEventListener("submit", (e) => {
       e.preventDefault();
+      const name = inputName.value.trim();
       const activity = inputActivity.value;
       const date = inputDate.value;
       const time = inputTime.value;
       const where = inputWhere.value.trim();
       const overview = inputOverview.value.trim();
 
-      const bodyLines = [
-        activeCategory.name,
-        `What: ${activity}`,
-        `When: ${date} at ${time}`,
-        `Where: ${where}`,
-        overview ? `Overview: ${overview}` : "Overview: "
-      ];
+      const message = [
+        `Hi Ann! ${name} wants to go to ${where} for ${activity} on ${date} at ${time}.`,
+        overview ? `${overview}` : ""
+      ]
+        .filter(Boolean)
+        .join(" ");
 
       const whatsappDigits = ANN_PHONE_NUMBER.replace(/\D/g, "");
-      const whatsappUrl = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(bodyLines.join("\n"))}`;
+      const whatsappUrl = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(message)}`;
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
       closeModal();
     });
@@ -880,3 +887,5 @@
   </script>
 </body>
 </html>
+
+```
