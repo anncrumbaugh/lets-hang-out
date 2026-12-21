@@ -1,3 +1,6 @@
+Here is the full `index.html` with the category-scoped dropdown inside the glass modal (so picking **Plans** only shows the movie/screening options plus **Pick Your Own / Custom Idea**) and **Plans** / **Events** split out in both the pill bar and the top filter dropdown.
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -51,7 +54,7 @@
     }
 
     .page-shell {
-      max-width: 1120px;
+      max-width: 1180px;
       margin: 0 auto;
       padding: 48px 24px 72px;
     }
@@ -160,7 +163,7 @@
     .pill-row {
       display: flex;
       flex-wrap: nowrap;
-      gap: 14px;
+      gap: 12px;
       overflow-x: auto;
       padding: 8px 2px 18px;
       margin-bottom: 38px;
@@ -173,7 +176,7 @@
 
     .category-pill {
       flex: 1 0 0;
-      min-width: 195px;
+      min-width: 170px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -183,7 +186,7 @@
       color: var(--pink);
       border: 1px solid var(--pink-border);
       border-radius: 999px;
-      padding: 18px 24px;
+      padding: 18px 22px;
       text-align: left;
       cursor: pointer;
       box-shadow: var(--shadow-soft);
@@ -437,8 +440,7 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
-    .field select option,
-    .field select optgroup {
+    .field select option {
       color: #2d1b22;
       background: #ffffff;
     }
@@ -508,7 +510,8 @@
             <option value="Everyday Hangs">Everyday Hangs</option>
             <option value="Side Quests">Side Quests</option>
             <option value="Get Outside">Get Outside</option>
-            <option value="Out and About">Out and About</option>
+            <option value="Plans">Plans</option>
+            <option value="Events">Events</option>
             <option value="Longer Adventures">Longer Adventures</option>
           </select>
         </div>
@@ -664,7 +667,8 @@
         "Seattle Selfie Museum",
         "Storytelling Events — The Moth (St. Mark's Cathedral · Jan 22, May 14, Jun 25, 2027)",
         "Underground Tour"
-      ]
+      ],
+      "Longer Adventures": []
     };
 
     const CATEGORIES = [
@@ -690,16 +694,23 @@
         availability: ["Weekday", "Weekend"]
       },
       {
-        name: "Out and About",
-        subtitle: "Plans & Events",
-        menuGroups: ["Plans", "Events"],
+        name: "Plans",
+        subtitle: "Movies & Screenings",
+        menuGroups: ["Plans"],
+        prices: ["$", "$$"],
+        availability: ["Weekday", "Weekend"]
+      },
+      {
+        name: "Events",
+        subtitle: "Storytelling, Workshops & Shows",
+        menuGroups: ["Events"],
         prices: ["Free", "$", "$$", "$$$"],
         availability: ["Weekday", "Weekend"]
       },
       {
         name: "Longer Adventures",
         subtitle: "Multi-Day Retreats and Getaways",
-        menuGroups: [],
+        menuGroups: ["Longer Adventures"],
         prices: ["$$", "$$$"],
         availability: ["Weekend"]
       }
@@ -710,7 +721,7 @@
         title: "Bread Making Workshop",
         date: "January 16",
         host: "Mitch",
-        category: "Out and About",
+        category: "Events",
         price: "$$",
         availability: "Weekend"
       },
@@ -756,30 +767,15 @@
       customOpt.textContent = "Pick Your Own / Custom Idea";
       inputActivity.appendChild(customOpt);
 
-      // Show the clicked category's group(s) first, then the rest
-      const orderedGroups = [
-        ...cat.menuGroups,
-        ...Object.keys(ACTIVITY_MENU).filter((g) => !cat.menuGroups.includes(g))
-      ];
-
-      orderedGroups.forEach((groupName) => {
-        const optgroup = document.createElement("optgroup");
-        optgroup.label = groupName;
-        ACTIVITY_MENU[groupName].forEach((item) => {
-          const opt = document.createElement("option");
-          opt.value = item;
-          opt.textContent = item;
-          optgroup.appendChild(opt);
-        });
-        inputActivity.appendChild(optgroup);
+      const items = cat.menuGroups.flatMap((groupName) => ACTIVITY_MENU[groupName] || []);
+      items.forEach((item) => {
+        const opt = document.createElement("option");
+        opt.value = item;
+        opt.textContent = item;
+        inputActivity.appendChild(opt);
       });
 
-      // Default to first item in the clicked category if available
-      if (cat.menuGroups.length > 0 && ACTIVITY_MENU[cat.menuGroups[0]].length > 0) {
-        inputActivity.value = ACTIVITY_MENU[cat.menuGroups[0]][0];
-      } else {
-        inputActivity.value = "Pick Your Own / Custom Idea";
-      }
+      inputActivity.value = items.length > 0 ? items[0] : "Pick Your Own / Custom Idea";
     }
 
     function renderPills() {
@@ -908,3 +904,5 @@
   </script>
 </body>
 </html>
+
+```
