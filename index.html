@@ -21,9 +21,7 @@
       --shadow-hover: 0 14px 36px rgba(176, 59, 92, 0.14);
     }
 
-    *,
-    *::before,
-    *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -52,86 +50,10 @@
       background-attachment: fixed;
     }
 
-    body.locked .page-shell {
-      filter: blur(14px);
-      pointer-events: none;
-      user-select: none;
-    }
-
-    /* Password Lock Overlay */
-    .gate-backdrop {
-      position: fixed;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(246, 241, 242, 0.55);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      z-index: 200;
-    }
-
-    body.locked .gate-backdrop {
-      display: flex;
-    }
-
-    .gate-card {
-      width: 100%;
-      max-width: 380px;
-      background: rgba(255, 255, 255, 0.55);
-      backdrop-filter: blur(24px) saturate(140%);
-      -webkit-backdrop-filter: blur(24px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: 26px;
-      padding: 32px 28px;
-      box-shadow: var(--shadow-hover);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .gate-title {
-      font-size: 1.65rem;
-      font-weight: 400;
-      letter-spacing: -0.015em;
-      color: var(--pink);
-    }
-
-    .gate-copy {
-      font-size: 0.9rem;
-      color: var(--pink-dark);
-      opacity: 0.88;
-    }
-
-    .gate-input {
-      width: 100%;
-      font-family: inherit;
-      font-size: 0.96rem;
-      color: var(--pink-dark);
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid var(--pink-border);
-      border-radius: 14px;
-      padding: 12px 14px;
-    }
-
-    .gate-input:focus {
-      outline: none;
-      border-color: var(--pink);
-      box-shadow: 0 0 0 3px var(--pink-soft);
-    }
-
-    .gate-error {
-      min-height: 18px;
-      font-size: 0.82rem;
-      color: var(--pink-dark);
-    }
-
     .page-shell {
       max-width: 1120px;
       margin: 0 auto;
       padding: 48px 24px 72px;
-      transition: filter 0.2s ease;
     }
 
     /* Header */
@@ -293,7 +215,7 @@
       opacity: 0.85;
     }
 
-    /* Upcoming — no background box, vertical calendar stack */
+    /* Upcoming Events — no background box, vertical calendar stack */
     .events-section {
       padding: 4px 0 0;
     }
@@ -412,7 +334,7 @@
 
     .modal-card {
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       background: rgba(255, 255, 255, 0.38);
       backdrop-filter: blur(26px) saturate(145%);
       -webkit-backdrop-filter: blur(26px) saturate(145%);
@@ -515,6 +437,12 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
+    .field select option,
+    .field select optgroup {
+      color: #2d1b22;
+      background: #ffffff;
+    }
+
     .field input:focus,
     .field select:focus,
     .field textarea:focus {
@@ -564,24 +492,7 @@
     }
   </style>
 </head>
-<body class="locked">
-  <div class="gate-backdrop" id="gateBackdrop" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
-    <form class="gate-card" id="gateForm">
-      <h2 class="gate-title" id="gateTitle">Enter password</h2>
-      <p class="gate-copy">Unlocked for this session once verified.</p>
-      <input
-        class="gate-input"
-        id="gateInput"
-        type="password"
-        placeholder="Password"
-        autocomplete="current-password"
-        required
-      />
-      <div class="gate-error" id="gateError" role="status" aria-live="polite"></div>
-      <button class="submit-btn" type="submit">Unlock</button>
-    </form>
-  </div>
-
+<body>
   <main class="page-shell">
     <header class="hero">
       <div class="hero-top">
@@ -589,15 +500,15 @@
         <button class="surprise-btn" id="surpriseBtn" type="button">Surprise me</button>
       </div>
 
-      <div class="filter-bar" aria-label="Filter hangouts and upcoming items">
+      <div class="filter-bar" aria-label="Filter hangouts and upcoming events">
         <div class="filter-group">
           <span class="filter-label">Category</span>
           <select class="filter-select" id="filterCategory" aria-label="Filter by category">
             <option value="all">All</option>
-            <option value="Plans">Plans</option>
-            <option value="Errands">Errands</option>
+            <option value="Everyday Hangs">Everyday Hangs</option>
+            <option value="Side Quests">Side Quests</option>
             <option value="Get Outside">Get Outside</option>
-            <option value="Events">Events</option>
+            <option value="Out and About">Out and About</option>
             <option value="Longer Adventures">Longer Adventures</option>
           </select>
         </div>
@@ -628,7 +539,7 @@
 
     <section class="events-section" aria-labelledby="eventsHeading">
       <div class="section-header">
-        <h2 class="section-title" id="eventsHeading">Upcoming</h2>
+        <h2 class="section-title" id="eventsHeading">Upcoming Events</h2>
         <span class="section-count" id="eventsCount">3 events</span>
       </div>
       <div class="events-list" id="eventsList"></div>
@@ -642,6 +553,11 @@
       <h2 class="modal-title" id="modalTitle">Category</h2>
 
       <form class="form-stack" id="hangoutForm">
+        <div class="field">
+          <label for="inputActivity">What</label>
+          <select id="inputActivity" name="activity" required></select>
+        </div>
+
         <div>
           <span class="field-group-label">When</span>
           <div class="field-row">
@@ -669,6 +585,7 @@
                 <option value="7:00 p.m.">7:00 p.m.</option>
                 <option value="8:00 p.m.">8:00 p.m.</option>
                 <option value="9:00 p.m.">9:00 p.m.</option>
+                <option value="9:30 p.m.">9:30 p.m.</option>
                 <option value="Flexible">Flexible</option>
               </select>
             </div>
@@ -682,7 +599,7 @@
 
         <div class="field">
           <label for="inputOverview">Overview</label>
-          <textarea id="inputOverview" name="overview"></textarea>
+          <textarea id="inputOverview" name="overview" placeholder="Add details or pitch your own idea"></textarea>
         </div>
 
         <button class="submit-btn" type="submit">Count me in!</button>
@@ -692,37 +609,97 @@
 
   <script>
     const ANN_PHONE_NUMBER = "+13098385353";
-    const PASSCODE = "hangout";
-    const AUTH_KEY = "lets_hang_out_unlocked";
+
+    const ACTIVITY_MENU = {
+      "Everyday Hangs": [
+        "Baking",
+        "Book browsing at Elliott Bay Book Company",
+        "Coffee at Gemini (Capitol Hill)",
+        "Communion",
+        "Game Night at Linda's Tavern",
+        "Moneki",
+        "Monorail Espresso",
+        "Neko Cat Cafe",
+        "Parlour Wines (Madison Park)",
+        "Piedmont Cafe",
+        "Seattle Language Exchange (Fridays · Elysian Capitol Hill Brewery)",
+        "Situ Tacos"
+      ],
+      "Side Quests": [
+        "Blood donation at Bloodworks Northwest"
+      ],
+      "Get Outside": [
+        "Arboretum walk",
+        "Bachata class (Fridays · 9:00 p.m. · Salsa Con Todo)",
+        "Bellevue Indoor Gun Range",
+        "Bungee jumping at Bungee Masters",
+        "Bywater Sauna",
+        "Garfield Community Center Dodgeball (Sundays · 5:00–7:00 p.m.)",
+        "Horseback riding at Equine Escapes",
+        "Long Run (Saturdays · 8:00 a.m. · MOHAI)",
+        "Rainier Beach Pool swimming",
+        "Rock Climbing at Seattle Bouldering Project",
+        "Roxy Boxing Class",
+        "Run Club (Thursdays · 7:00 a.m. · Madison Park)",
+        "Snow Lake and Gem Lake (Hike)",
+        "Swimming at University of Washington Pool",
+        "Tennis at Madison Park",
+        "Urban Air Trampoline Park",
+        "Vinyasa and meditation (Tuesdays · 9:00 a.m. · Ritual House)",
+        "Yoga (Mondays · 6:30 p.m. · St. Mark's Cathedral)"
+      ],
+      "Plans": [
+        "Grand Illusion Cinema (reopening 2027)",
+        "Lonely Siren Secret Movie (Mondays · 8:00 p.m. · reservation needed)",
+        "Northwest Film Forum",
+        "Seattle Union Theater",
+        "SIFF Cinema"
+      ],
+      "Events": [
+        "Brunch & Brush — Mimosas & Espresso (Asylum Art Studio)",
+        "By Moonlight: Snow Moon Meditation (Sun, Feb 21, 2027 · 7:30–8:30 p.m. · Ritual House)",
+        "Hot Girl Bingo (Asylum Art Studio)",
+        "Improv Theatresports (Fridays · 9:30 p.m. · Unexpected Productions Market Theater)",
+        "Museum of Flight",
+        "Seattle Selfie Museum",
+        "Storytelling Events — The Moth (St. Mark's Cathedral · Jan 22, May 14, Jun 25, 2027)",
+        "Underground Tour"
+      ]
+    };
 
     const CATEGORIES = [
       {
-        name: "Plans",
-        subtitle: "Coffee, walks, and more",
+        name: "Everyday Hangs",
+        subtitle: "Coffee, Walks, and More",
+        menuGroups: ["Everyday Hangs"],
         prices: ["Free", "$", "$$", "$$$"],
         availability: ["Weekday", "Weekend"]
       },
       {
-        name: "Errands",
-        subtitle: "Or field trips",
+        name: "Side Quests",
+        subtitle: "Errands & Little Missions",
+        menuGroups: ["Side Quests"],
         prices: ["Free"],
         availability: ["Weekend"]
       },
       {
         name: "Get Outside",
-        subtitle: "All outdoor activities",
-        prices: ["Free", "$", "$$"],
+        subtitle: "All Outdoor Activities",
+        menuGroups: ["Get Outside"],
+        prices: ["Free", "$", "$$", "$$$"],
         availability: ["Weekday", "Weekend"]
       },
       {
-        name: "Events",
-        subtitle: "Rotating Seattle happenings",
+        name: "Out and About",
+        subtitle: "Plans & Events",
+        menuGroups: ["Plans", "Events"],
         prices: ["Free", "$", "$$", "$$$"],
         availability: ["Weekday", "Weekend"]
       },
       {
         name: "Longer Adventures",
-        subtitle: "Multi-day retreats and getaways",
+        subtitle: "Multi-Day Retreats and Getaways",
+        menuGroups: [],
         prices: ["$$", "$$$"],
         availability: ["Weekend"]
       }
@@ -733,15 +710,15 @@
         title: "Bread Making Workshop",
         date: "January 16",
         host: "Mitch",
-        category: "Events",
+        category: "Out and About",
         price: "$$",
         availability: "Weekend"
       },
       {
         title: "Cafe Lolo Dinner",
         date: "February 18 · 7:00 p.m.",
-        host: "Ann",
-        category: "Plans",
+        host: "Anne Crumbaugh",
+        category: "Everyday Hangs",
         price: "$$",
         availability: "Weekday"
       },
@@ -755,10 +732,6 @@
       }
     ];
 
-    const gateForm = document.getElementById("gateForm");
-    const gateInput = document.getElementById("gateInput");
-    const gateError = document.getElementById("gateError");
-
     const pillRow = document.getElementById("pillRow");
     const eventsList = document.getElementById("eventsList");
     const eventsCount = document.getElementById("eventsCount");
@@ -770,30 +743,44 @@
     const modalBackdrop = document.getElementById("modalBackdrop");
     const modalClose = document.getElementById("modalClose");
     const modalTitle = document.getElementById("modalTitle");
+    const inputActivity = document.getElementById("inputActivity");
     const hangoutForm = document.getElementById("hangoutForm");
 
     let activeCategory = CATEGORIES[0];
 
-    function syncGateState() {
-      const unlocked = sessionStorage.getItem(AUTH_KEY) === "1";
-      document.body.classList.toggle("locked", !unlocked);
-      if (!unlocked) {
-        gateInput.focus();
+    function populateActivityMenu(cat) {
+      inputActivity.innerHTML = "";
+
+      const customOpt = document.createElement("option");
+      customOpt.value = "Pick Your Own / Custom Idea";
+      customOpt.textContent = "Pick Your Own / Custom Idea";
+      inputActivity.appendChild(customOpt);
+
+      // Show the clicked category's group(s) first, then the rest
+      const orderedGroups = [
+        ...cat.menuGroups,
+        ...Object.keys(ACTIVITY_MENU).filter((g) => !cat.menuGroups.includes(g))
+      ];
+
+      orderedGroups.forEach((groupName) => {
+        const optgroup = document.createElement("optgroup");
+        optgroup.label = groupName;
+        ACTIVITY_MENU[groupName].forEach((item) => {
+          const opt = document.createElement("option");
+          opt.value = item;
+          opt.textContent = item;
+          optgroup.appendChild(opt);
+        });
+        inputActivity.appendChild(optgroup);
+      });
+
+      // Default to first item in the clicked category if available
+      if (cat.menuGroups.length > 0 && ACTIVITY_MENU[cat.menuGroups[0]].length > 0) {
+        inputActivity.value = ACTIVITY_MENU[cat.menuGroups[0]][0];
+      } else {
+        inputActivity.value = "Pick Your Own / Custom Idea";
       }
     }
-
-    gateForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (gateInput.value === PASSCODE) {
-        sessionStorage.setItem(AUTH_KEY, "1");
-        gateError.textContent = "";
-        gateInput.value = "";
-        syncGateState();
-      } else {
-        gateError.textContent = "Incorrect password.";
-        gateInput.select();
-      }
-    });
 
     function renderPills() {
       const catVal = filterCategory.value;
@@ -834,7 +821,7 @@
       eventsCount.textContent = `${filtered.length} ${filtered.length === 1 ? "event" : "events"}`;
 
       if (filtered.length === 0) {
-        eventsList.innerHTML = `<div class="empty-state">No upcoming items match those filters yet. Click a category above to pitch one!</div>`;
+        eventsList.innerHTML = `<div class="empty-state">No upcoming events match those filters yet. Click a category above to pitch one!</div>`;
         return;
       }
 
@@ -867,8 +854,9 @@
       activeCategory = cat;
       modalTitle.textContent = cat.name;
       hangoutForm.reset();
+      populateActivityMenu(cat);
       modalBackdrop.classList.add("open");
-      document.getElementById("inputDate").focus();
+      inputActivity.focus();
     }
 
     function closeModal() {
@@ -893,6 +881,7 @@
 
     hangoutForm.addEventListener("submit", (e) => {
       e.preventDefault();
+      const activity = inputActivity.value;
       const date = document.getElementById("inputDate").value;
       const time = document.getElementById("inputTime").value;
       const where = document.getElementById("inputWhere").value.trim();
@@ -900,6 +889,7 @@
 
       const bodyLines = [
         activeCategory.name,
+        `What: ${activity}`,
         `When: ${date} at ${time}`,
         `Where: ${where}`,
         overview ? `Overview: ${overview}` : "Overview: "
@@ -914,7 +904,6 @@
     filterPrice.addEventListener("change", applyFilters);
     filterAvailability.addEventListener("change", applyFilters);
 
-    syncGateState();
     applyFilters();
   </script>
 </body>
