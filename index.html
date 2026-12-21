@@ -178,7 +178,6 @@
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
-      gap: 6px;
       background: var(--white);
       color: var(--pink);
       border: 1px solid var(--pink-border);
@@ -207,15 +206,7 @@
       white-space: nowrap;
     }
 
-    .pill-meta {
-      font-size: 0.8rem;
-      font-weight: 400;
-      line-height: 1.25;
-      color: var(--pink-dark);
-      opacity: 0.85;
-    }
-
-    /* Upcoming Events — no background box, vertical calendar stack */
+    /* Upcoming Events — static, non-clickable calendar stack */
     .events-section {
       padding: 4px 0 0;
     }
@@ -263,6 +254,8 @@
       gap: 16px;
       flex-wrap: wrap;
       box-shadow: var(--shadow-soft);
+      cursor: default;
+      user-select: none;
     }
 
     .event-main {
@@ -312,6 +305,7 @@
       padding: 24px 4px;
       font-size: 0.95rem;
       color: var(--pink-dark);
+      cursor: default;
     }
 
     /* Frosted Glass Modal */
@@ -609,57 +603,45 @@
 
     const ACTIVITY_MENU = {
       "Go Outside": [
-        { label: "Arboretum Walk", price: "Free", availability: ["Weekday", "Weekend"] },
-        { label: "Beach Hang", price: "Free", availability: ["Weekday", "Weekend"] },
-        { label: "Bike Ride", price: "Free", availability: ["Weekday", "Weekend"] },
-        { label: "Bouldering", price: "$$", availability: ["Weekday", "Weekend"] },
-        { label: "Bywater Sauna", price: "$$", availability: ["Weekday", "Weekend"] },
-        { label: "Outdoor Electronic Festival ", price: "$$", availability: ["Weekend"] },
-        { label: "Paddleboarding", price: "$$", availability: ["Weekday", "Weekend"] },
-        { label: "Salsa Con Todo (Fridays · 9:00 p.m.)", price: "$", availability: ["Weekday"] },
-        { label: "Swimming", price: "$", availability: ["Weekday", "Weekend"] },
-        { label: "Waterfront Walk (Elliott Bay Trail)", price: "Free", availability: ["Weekday", "Weekend"] }
+        { label: "Arboretum Walk", price: "Free", availability: ["Weekday", "Weekend"], where: "Washington Park Arboretum", overview: "Easy loop walk + coffee or matcha after." },
+        { label: "Beach Hang", price: "Free", availability: ["Weekday", "Weekend"], where: "Golden Gardens or Madison Park", overview: "Blankets, snacks, and sunset." },
+        { label: "Bike Ride", price: "Free", availability: ["Weekday", "Weekend"], where: "Burke-Gilman Trail", overview: "Casual ride with a stop for food." },
+        { label: "Bouldering", price: "$$", availability: ["Weekday", "Weekend"], where: "Seattle Bouldering Project (Fremont)", overview: "Session + post-climb drinks." },
+        { label: "Bywater Sauna", price: "$$", availability: ["Weekday", "Weekend"], where: "Bywater Sauna", overview: "Sauna + cold plunge rotation." },
+        { label: "Outdoor Electronic Festival", price: "$$", availability: ["Weekend"], where: "Gas Works / TBD", overview: "Daytime dancing outdoors." },
+        { label: "Paddleboarding", price: "$$", availability: ["Weekday", "Weekend"], where: "Lake Union", overview: "Rent boards and float for a couple hours." },
+        { label: "Salsa Con Todo (Fridays · 9:00 p.m.)", price: "$", availability: ["Weekday"], where: "Capitol Hill", overview: "Friday night dancing." },
+        { label: "Swimming", price: "$", availability: ["Weekday", "Weekend"], where: "YMCA / Lake", overview: "Low-key swim session." },
+        { label: "Waterfront Walk (Elliott Bay Trail)", price: "Free", availability: ["Weekday", "Weekend"], where: "Elliott Bay Trail", overview: "Long waterfront stroll." }
       ],
       "Out and About": [
-        { label: "Bubble Planet", price: "$$", availability: ["Weekday", "Weekend"] },
-        { label: "Family-Style Dinner", price: "$$", availability: ["Weekday", "Weekend"] },
-        { label: "Classes (Paining, Glassblowing, Blacksmithing, The Pantry)", price: "$$", availability: ["Weekday", "Weekend"] },
-        { label: "Live Music (The Triple Door, Tractor Tavern, Town Hall Seattle)", price: "$$", availability: ["Weekday", "Weekend"] },
-        { label: "Indie Screenings (SIFF Cinema & Northwest Film Forum)", price: "$", availability: ["Weekday", "Weekend"] },
-        { label: "The Moth StorySLAM (Bloedel Hall, St. Mark's Cathedral)", price: "$", availability: ["Weekday", "Weekend"] },
-        { label: "Unexpected Productions — Seattle Theatresports (Fridays · 9:30 p.m.)", price: "$$", availability: ["Weekday"] },
-        { label: "Union Art Theater", price: "$", availability: ["Weekday", "Weekend"] }
+        { label: "Bubble Planet", price: "$$", availability: ["Weekday", "Weekend"], where: "Seattle Center", overview: "Playful stop before dinner." },
+        { label: "Family-Style Dinner", price: "$$", availability: ["Weekday", "Weekend"], where: "Capitol Hill", overview: "Share a few plates and catch up." },
+        { label: "Classes (Painting, Glassblowing, Blacksmithing, The Pantry)", price: "$$", availability: ["Weekday", "Weekend"], where: "Seattle", overview: "Book a hands-on workshop together." },
+        { label: "Live Music (The Triple Door, Tractor Tavern, Town Hall Seattle)", price: "$$", availability: ["Weekday", "Weekend"], where: "Ballard / Downtown", overview: "Grab tickets early and meet for a drink first." },
+        { label: "Indie Screenings (SIFF Cinema & Northwest Film Forum)", price: "$", availability: ["Weekday", "Weekend"], where: "Uptown / Capitol Hill", overview: "Catch an evening screening." },
+        { label: "The Moth StorySLAM (Bloedel Hall, St. Mark's Cathedral)", price: "$", availability: ["Weekday", "Weekend"], where: "Capitol Hill", overview: "Show up early for seats." },
+        { label: "Unexpected Productions — Seattle Theatresports (Fridays · 9:30 p.m.)", price: "$$", availability: ["Weekday"], where: "Pike Place Market", overview: "Late improv set." },
+        { label: "Union Art Theater", price: "$", availability: ["Weekday", "Weekend"], where: "Central District", overview: "Indie movie night." }
       ],
       "Longer Adventures": [
-        { label: "Hoh Rain Forest & Rialto Beach (Olympic National Park)", price: "Free", availability: ["Weekday", "Weekend"] },
-        { label: "Enchantments Thru-Hike or Colchuck Lake (Leavenworth)", price: "Free", availability: ["Weekday", "Weekend"] },
-        { label: "Mount Rainier — Skyline Trail at Paradise", price: "$", availability: ["Weekday", "Weekend"] },
-        { label: "Cascade Pass & Sahale Arm (North Cascades)", price: "Free", availability: ["Weekday", "Weekend"] },
-        { label: "San Juan Islands — Orcas Island & Kayaking", price: "$$", availability: ["Weekday", "Weekend"] },
-        { label: "Columbia River Gorge Waterfalls & Multnomah Falls", price: "Free", availability: ["Weekday", "Weekend"] },
-        { label: "Crater Lake National Park Loop", price: "$", availability: ["Weekday", "Weekend"] },
-        { label: "Cannon Beach & Haystack Rock (Oregon Coast)", price: "$", availability: ["Weekday", "Weekend"] },
-        { label: "Mount St. Helens Summit / Ape Cave", price: "$", availability: ["Weekday", "Weekend"] },
-        { label: "Whistler or Crystal Mountain Multi-Day Ski Trip", price: "$$$", availability: ["Weekday", "Weekend"] }
+        { label: "Hoh Rain Forest & Rialto Beach (Olympic National Park)", price: "Free", availability: ["Weekday", "Weekend"], where: "Olympic Peninsula", overview: "Early departure, packed lunch, coastal walk." },
+        { label: "Enchantments Thru-Hike or Colchuck Lake (Leavenworth)", price: "Free", availability: ["Weekday", "Weekend"], where: "Leavenworth", overview: "Big alpine day—start before sunrise." },
+        { label: "Mount Rainier — Skyline Trail at Paradise", price: "$", availability: ["Weekday", "Weekend"], where: "Mount Rainier", overview: "Classic loop if weather is clear." },
+        { label: "Cascade Pass & Sahale Arm (North Cascades)", price: "Free", availability: ["Weekday", "Weekend"], where: "North Cascades", overview: "Long drive, huge views." },
+        { label: "San Juan Islands — Orcas Island & Kayaking", price: "$$", availability: ["Weekday", "Weekend"], where: "Anacortes Ferry → Orcas", overview: "Ferry over for a day or overnight." },
+        { label: "Columbia River Gorge Waterfalls & Multnomah Falls", price: "Free", availability: ["Weekday", "Weekend"], where: "Columbia River Gorge", overview: "Road trip loop." },
+        { label: "Crater Lake National Park Loop", price: "$", availability: ["Weekday", "Weekend"], where: "Southern Oregon", overview: "Weekend getaway." },
+        { label: "Cannon Beach & Haystack Rock (Oregon Coast)", price: "$", availability: ["Weekday", "Weekend"], where: "Cannon Beach, OR", overview: "Beach walk + chowder." },
+        { label: "Mount St. Helens Summit / Ape Cave", price: "$", availability: ["Weekday", "Weekend"], where: "Gifford Pinchot NF", overview: "Headlamps and layers." },
+        { label: "Whistler or Crystal Mountain Multi-Day Ski Trip", price: "$$$", availability: ["Weekday", "Weekend"], where: "Whistler / Crystal", overview: "Split lodging and lift plans." }
       ]
     };
 
     const CATEGORIES = [
-      {
-        name: "Go Outside",
-        prices: ["Free", "$", "$$", "$$$"],
-        availability: ["Weekday", "Weekend"]
-      },
-      {
-        name: "Out and About",
-        prices: ["Free", "$", "$$", "$$$"],
-        availability: ["Weekday", "Weekend"]
-      },
-      {
-        name: "Longer Adventures",
-        prices: ["Free", "$", "$$", "$$$"],
-        availability: ["Weekday", "Weekend"]
-      }
+      { name: "Go Outside" },
+      { name: "Out and About" },
+      { name: "Longer Adventures" }
     ];
 
     const UPCOMING_EVENTS = [
@@ -701,9 +683,17 @@
     const modalClose = document.getElementById("modalClose");
     const modalTitle = document.getElementById("modalTitle");
     const inputActivity = document.getElementById("inputActivity");
+    const inputDate = document.getElementById("inputDate");
+    const inputTime = document.getElementById("inputTime");
+    const inputWhere = document.getElementById("inputWhere");
+    const inputOverview = document.getElementById("inputOverview");
     const hangoutForm = document.getElementById("hangoutForm");
 
     let activeCategory = CATEGORIES[0];
+
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
 
     function getFilteredActivities(catName) {
       const priceVal = filterPrice.value;
@@ -715,7 +705,7 @@
       });
     }
 
-    function populateActivityMenu(cat) {
+    function populateActivityMenu(cat, preferredLabel = null) {
       inputActivity.innerHTML = "";
 
       const customOpt = document.createElement("option");
@@ -731,7 +721,11 @@
         inputActivity.appendChild(opt);
       });
 
-      inputActivity.value = items.length > 0 ? items[0].label : "Pick Your Own / Custom Idea";
+      if (preferredLabel && [...inputActivity.options].some((o) => o.value === preferredLabel)) {
+        inputActivity.value = preferredLabel;
+      } else {
+        inputActivity.value = items.length > 0 ? items[0].label : "Pick Your Own / Custom Idea";
+      }
     }
 
     function renderPills() {
@@ -748,9 +742,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `category-pill${isMatch ? "" : " dimmed"}`;
-        btn.innerHTML = `
-          <span class="pill-title">${cat.name}</span>
-        `;
+        btn.innerHTML = `<span class="pill-title">${cat.name}</span>`;
         btn.addEventListener("click", () => openModal(cat));
         pillRow.appendChild(btn);
       });
@@ -778,7 +770,7 @@
       eventsList.innerHTML = filtered
         .map(
           (ev) => `
-          <article class="event-card">
+          <article class="event-card" aria-disabled="true">
             <div class="event-main">
               <div class="event-date">${ev.date}</div>
               <div class="event-title">${ev.title}</div>
@@ -800,11 +792,19 @@
       renderEvents();
     }
 
-    function openModal(cat) {
+    function openModal(cat, prefill = null) {
       activeCategory = cat;
       modalTitle.textContent = cat.name;
       hangoutForm.reset();
-      populateActivityMenu(cat);
+      populateActivityMenu(cat, prefill?.activity || null);
+
+      if (prefill) {
+        inputDate.value = prefill.date;
+        inputTime.value = prefill.time;
+        inputWhere.value = prefill.where;
+        inputOverview.value = prefill.overview;
+      }
+
       modalBackdrop.classList.add("open");
       inputActivity.focus();
     }
@@ -813,9 +813,30 @@
       modalBackdrop.classList.remove("open");
     }
 
+    function getRandomUpcomingDate() {
+      const offsetDays = 3 + Math.floor(Math.random() * 19);
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return d.toISOString().slice(0, 10);
+    }
+
     surpriseBtn.addEventListener("click", () => {
-      const randomCat = CATEGORIES[Math.floor(Math.random() * CATEGORIES.length)];
-      openModal(randomCat);
+      const candidateCats = CATEGORIES.filter((cat) => getFilteredActivities(cat.name).length > 0);
+      const chosenCat = pickRandom(candidateCats.length > 0 ? candidateCats : CATEGORIES);
+      const pool = getFilteredActivities(chosenCat.name);
+      const chosenItem = pool.length > 0 ? pickRandom(pool) : null;
+
+      const timeOptions = [...inputTime.options]
+        .map((opt) => opt.value)
+        .filter((val) => val !== "");
+
+      openModal(chosenCat, {
+        activity: chosenItem ? chosenItem.label : "Pick Your Own / Custom Idea",
+        date: getRandomUpcomingDate(),
+        time: pickRandom(timeOptions),
+        where: chosenItem?.where || "Seattle — TBD",
+        overview: chosenItem?.overview || "Spontaneous hangout pitch—down to tweak."
+      });
     });
 
     modalClose.addEventListener("click", closeModal);
@@ -832,10 +853,10 @@
     hangoutForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const activity = inputActivity.value;
-      const date = document.getElementById("inputDate").value;
-      const time = document.getElementById("inputTime").value;
-      const where = document.getElementById("inputWhere").value.trim();
-      const overview = document.getElementById("inputOverview").value.trim();
+      const date = inputDate.value;
+      const time = inputTime.value;
+      const where = inputWhere.value.trim();
+      const overview = inputOverview.value.trim();
 
       const bodyLines = [
         activeCategory.name,
@@ -845,8 +866,9 @@
         overview ? `Overview: ${overview}` : "Overview: "
       ];
 
-      const smsUrl = `sms:${ANN_PHONE_NUMBER}?body=${encodeURIComponent(bodyLines.join("\n"))}`;
-      window.location.href = smsUrl;
+      const whatsappDigits = ANN_PHONE_NUMBER.replace(/\D/g, "");
+      const whatsappUrl = `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(bodyLines.join("\n"))}`;
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
       closeModal();
     });
 
