@@ -609,53 +609,64 @@
 
     const ACTIVITY_MENU = {
       "Go Outside": [
-        "Arboretum walk",
-        "Bachata class (Fridays · 9:00 p.m. · Salsa Con Todo)",
-        "Bellevue Indoor Gun Range",
-        "Bungee jumping at Bungee Masters",
-        "Bywater Sauna",
-        "Garfield Community Center Dodgeball (Sundays · 5:00–7:00 p.m.)",
-        "Horseback riding at Equine Escapes",
-        "Long Run (Saturdays · 8:00 a.m. · MOHAI)",
-        "Rainier Beach Pool swimming",
-        "Rock Climbing at Seattle Bouldering Project",
-        "Roxy Boxing Class",
-        "Run Club (Thursdays · 7:00 a.m. · Madison Park)",
-        "Snow Lake and Gem Lake (Hike)",
-        "Swimming at University of Washington Pool",
-        "Tennis at Madison Park",
-        "Urban Air Trampoline Park",
-        "Vinyasa and meditation (Tuesdays · 9:00 a.m. · Ritual House)",
-        "Yoga (Mondays · 6:30 p.m. · St. Mark's Cathedral)"
+        { label: "Arboretum walk", price: "Free", availability: ["Weekday", "Weekend"] },
+        { label: "Bachata class (Fridays · 9:00 p.m. · Salsa Con Todo)", price: "$", availability: ["Weekday"] },
+        { label: "Bellevue Indoor Gun Range", price: "$$", availability: ["Weekday", "Weekend"] },
+        { label: "Bungee jumping at Bungee Masters", price: "$$$", availability: ["Weekday", "Weekend"] },
+        { label: "Bywater Sauna", price: "$$", availability: ["Weekday", "Weekend"] },
+        { label: "Garfield Community Center Dodgeball (Sundays · 5:00–7:00 p.m.)", price: "Free", availability: ["Weekend"] },
+        { label: "Horseback riding at Equine Escapes", price: "$$$", availability: ["Weekday", "Weekend"] },
+        { label: "Long Run (Saturdays · 8:00 a.m. · MOHAI)", price: "Free", availability: ["Weekend"] },
+        { label: "Rainier Beach Pool swimming", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "Rock Climbing at Seattle Bouldering Project", price: "$$", availability: ["Weekday", "Weekend"] },
+        { label: "Roxy Boxing Class", price: "$$", availability: ["Weekday", "Weekend"] },
+        { label: "Run Club (Thursdays · 7:00 a.m. · Madison Park)", price: "Free", availability: ["Weekday"] },
+        { label: "Snow Lake and Gem Lake (Hike)", price: "Free", availability: ["Weekday", "Weekend"] },
+        { label: "Swimming at University of Washington Pool", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "Tennis at Madison Park", price: "Free", availability: ["Weekday", "Weekend"] },
+        { label: "Urban Air Trampoline Park", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "Vinyasa and meditation (Tuesdays · 9:00 a.m. · Ritual House)", price: "$$", availability: ["Weekday"] },
+        { label: "Yoga (Mondays · 6:30 p.m. · St. Mark's Cathedral)", price: "Free", availability: ["Weekday"] }
       ],
       "Out and About": [
-        "Blood donation at Bloodworks Northwest",
-        "Book browsing at Elliott Bay Book Company",
-        "Brunch & Brush — Mimosas & Espresso (Asylum Art Studio)",
-        "By Moonlight: Snow Moon Meditation (Sun, Feb 21, 2027 · 7:30–8:30 p.m. · Ritual House)",
-        "Coffee at Gemini (Capitol Hill)",
-        "Communion",
-        "Game Night at Linda's Tavern",
-        "Grand Illusion Cinema (reopening 2027)",
-        "Hot Girl Bingo (Asylum Art Studio)",
-        "Improv Theatresports (Fridays · 9:30 p.m. · Unexpected Productions Market Theater)",
-        "Lonely Siren Secret Movie (Mondays · 8:00 p.m. · reservation needed)",
-        "Moneki",
-        "Monorail Espresso",
-        "Museum of Flight",
-        "Neko Cat Cafe",
-        "Northwest Film Forum",
-        "Parlour Wines (Madison Park)",
-        "Piedmont Cafe",
-        "Seattle Language Exchange (Fridays · Elysian Capitol Hill Brewery)",
-        "Seattle Selfie Museum",
-        "Seattle Union Theater",
-        "SIFF Cinema",
-        "Situ Tacos",
-        "Storytelling Events — The Moth (St. Mark's Cathedral · Jan 22, May 14, Jun 25, 2027)",
-        "Underground Tour"
+        { label: "Blood donation at Bloodworks Northwest", price: "Free", availability: ["Weekday", "Weekend"] },
+        { label: "Book browsing at Elliott Bay Book Company", price: "Free", availability: ["Weekday", "Weekend"] },
+        { label: "Brunch & Brush — Mimosas & Espresso (Asylum Art Studio)", price: "$$", availability: ["Weekday", "Weekend"] },
+        { label: "By Moonlight: Snow Moon Meditation (Sun, Feb 21, 2027 · 7:30–8:30 p.m. · Ritual House)", price: "$$", availability: ["Weekend"] },
+        { label: "Coffee at Gemini (Capitol Hill)", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "Communion", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "Game Night at Linda's Tavern", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "Grand Illusion Cinema (reopening 2027)", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "Hot Girl Bingo (Asylum Art Studio)", price: "$$", availability: ["Weekday", "Weekend"] },
+        { label: "Improv Theatresports (Fridays · 9:30 p.m. · Unexpected Productions Market Theater)", price: "$$", availability: ["Weekday"] },
+        { label: "Lonely Siren Secret Movie (Mondays · 8:00 p.m. · reservation needed)", price: "$", availability: ["Weekday"] },
+        { label: "Moneki", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "Monorail Espresso", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "Museum of Flight", price: "$$", availability: ["Weekday", "Weekend"] },
+        { label: "Neko Cat Cafe", price: "$$", availability: ["Weekday", "Weekend"] },
+        { label: "Northwest Film Forum", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "Parlour Wines (Madison Park)", price: "$$", availability: ["Weekday", "Weekend"] },
+        { label: "Piedmont Cafe", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "Seattle Language Exchange (Fridays · Elysian Capitol Hill Brewery)", price: "$", availability: ["Weekday"] },
+        { label: "Seattle Selfie Museum", price: "$$", availability: ["Weekday", "Weekend"] },
+        { label: "Seattle Union Theater", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "SIFF Cinema", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "Situ Tacos", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "Storytelling Events — The Moth (St. Mark's Cathedral · Jan 22, May 14, Jun 25, 2027)", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "Underground Tour", price: "$$", availability: ["Weekday", "Weekend"] }
       ],
-      "Longer Adventures": []
+      "Longer Adventures": [
+        { label: "Hoh Rain Forest & Rialto Beach (Olympic National Park)", price: "Free", availability: ["Weekday", "Weekend"] },
+        { label: "Enchantments Thru-Hike or Colchuck Lake (Leavenworth)", price: "Free", availability: ["Weekday", "Weekend"] },
+        { label: "Mount Rainier — Skyline Trail at Paradise", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "Cascade Pass & Sahale Arm (North Cascades)", price: "Free", availability: ["Weekday", "Weekend"] },
+        { label: "San Juan Islands — Orcas Island & Kayaking", price: "$$", availability: ["Weekday", "Weekend"] },
+        { label: "Columbia River Gorge Waterfalls & Multnomah Falls", price: "Free", availability: ["Weekday", "Weekend"] },
+        { label: "Crater Lake National Park Loop", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "Cannon Beach & Haystack Rock (Oregon Coast)", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "Mount St. Helens Summit / Ape Cave", price: "$", availability: ["Weekday", "Weekend"] },
+        { label: "Whistler or Crystal Mountain Multi-Day Ski Trip", price: "$$$", availability: ["Weekday", "Weekend"] }
+      ]
     };
 
     const CATEGORIES = [
@@ -674,8 +685,8 @@
       {
         name: "Longer Adventures",
         subtitle: "Multi-Day Retreats and Getaways",
-        prices: ["$$", "$$$"],
-        availability: ["Weekend"]
+        prices: ["Free", "$", "$$", "$$$"],
+        availability: ["Weekday", "Weekend"]
       }
     ];
 
@@ -722,6 +733,16 @@
 
     let activeCategory = CATEGORIES[0];
 
+    function getFilteredActivities(catName) {
+      const priceVal = filterPrice.value;
+      const availVal = filterAvailability.value;
+      return (ACTIVITY_MENU[catName] || []).filter((item) => {
+        const matchPrice = priceVal === "all" || item.price === priceVal;
+        const matchAvail = availVal === "all" || item.availability.includes(availVal);
+        return matchPrice && matchAvail;
+      });
+    }
+
     function populateActivityMenu(cat) {
       inputActivity.innerHTML = "";
 
@@ -730,15 +751,15 @@
       customOpt.textContent = "Pick Your Own / Custom Idea";
       inputActivity.appendChild(customOpt);
 
-      const items = ACTIVITY_MENU[cat.name] || [];
+      const items = getFilteredActivities(cat.name);
       items.forEach((item) => {
         const opt = document.createElement("option");
-        opt.value = item;
-        opt.textContent = item;
+        opt.value = item.label;
+        opt.textContent = `${item.label} (${item.price})`;
         inputActivity.appendChild(opt);
       });
 
-      inputActivity.value = items.length > 0 ? items[0] : "Pick Your Own / Custom Idea";
+      inputActivity.value = items.length > 0 ? items[0].label : "Pick Your Own / Custom Idea";
     }
 
     function renderPills() {
@@ -749,9 +770,8 @@
       pillRow.innerHTML = "";
       CATEGORIES.forEach((cat) => {
         const matchCat = catVal === "all" || cat.name === catVal;
-        const matchPrice = priceVal === "all" || cat.prices.includes(priceVal);
-        const matchAvail = availVal === "all" || cat.availability.includes(availVal);
-        const isMatch = matchCat && matchPrice && matchAvail;
+        const matchingItems = getFilteredActivities(cat.name);
+        const isMatch = matchCat && (priceVal === "all" && availVal === "all" ? true : matchingItems.length > 0);
 
         const btn = document.createElement("button");
         btn.type = "button";
