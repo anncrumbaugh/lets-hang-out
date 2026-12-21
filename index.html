@@ -750,7 +750,6 @@
         btn.className = `category-pill${isMatch ? "" : " dimmed"}`;
         btn.innerHTML = `
           <span class="pill-title">${cat.name}</span>
-          <span class="pill-meta">${cat.subtitle}</span>
         `;
         btn.addEventListener("click", () => openModal(cat));
         pillRow.appendChild(btn);
